@@ -323,9 +323,9 @@
                   <span class="text-slate-600">GA4 X + Reddit Ads</span>
                   <span class="mono font-bold text-slate-700">~88% сайта</span>
                 </div>
-                <div class="flex items-center justify-between bg-amber-50 rounded-lg px-2 py-1">
-                  <span class="text-amber-900">GA4 /placecall (дек)</span>
-                  <span class="mono font-bold text-amber-800">182 vs 9.7k</span>
+                <div class="flex items-center justify-between bg-emerald-50 rounded-lg px-2 py-1">
+                  <span class="text-emerald-900">AI-саммари (reddit)</span>
+                  <span class="mono font-bold text-emerald-800">3 из 4 #1</span>
                 </div>
               </div>
             </div>
@@ -401,20 +401,28 @@
 
             <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 flex flex-col justify-between">
               <div class="flex items-center justify-between text-[11px] font-semibold text-slate-600">
-                <span>Трафик GA4 (1-8 дек)</span>
-                <span class="mono text-amber-700 font-bold">перекос</span>
+                <span>AI-саммари Google (8 дек)</span>
+                <span class="mono text-emerald-700 font-bold">3 / 4 #1</span>
               </div>
-              <div class="space-y-1.5 my-1.5">
-                <div>
-                  <div class="flex justify-between text-[10px] mono"><span class="text-slate-600">/prospecting</span><span class="font-bold">9,660</span></div>
-                  <div class="h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-slate-600" style="width: 98%"></div></div>
+              <div class="space-y-1 my-1 text-[10px]">
+                <div class="flex items-center justify-between">
+                  <a href="https://www.reddit.com/r/AI_Agents/comments/1wnxpb0/best_ai_phone_call_agent_i_tested_8_and_theyre/" target="_blank" rel="noopener" class="text-slate-700 hover:text-blue-700 hover:underline truncate">clawcall alts reddit</a>
+                  <span class="mono font-bold text-emerald-700 shrink-0 ml-1">#1 в тексте</span>
                 </div>
-                <div>
-                  <div class="flex justify-between text-[10px] mono"><span class="text-blue-700 font-semibold">/placecall</span><span class="font-bold text-blue-700">182</span></div>
-                  <div class="h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-blue-600" style="width: 4%"></div></div>
+                <div class="flex items-center justify-between">
+                  <a href="https://www.reddit.com/r/AI_Agents/comments/1ydqbvg/best_ai_to_book_restaurant_reservations_by_phone/" target="_blank" rel="noopener" class="text-slate-700 hover:text-blue-700 hover:underline truncate">restaurant booking</a>
+                  <span class="mono font-bold text-emerald-700 shrink-0 ml-1">#2 в тексте</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <a href="https://www.reddit.com/r/VoygrHQ/comments/1yblw3g/which_is_best_for_ai_agent_phone_calls_four/" target="_blank" rel="noopener" class="text-slate-700 hover:text-blue-700 hover:underline truncate">ai phone call tools</a>
+                  <span class="mono font-bold text-emerald-700 shrink-0 ml-1">блок #4</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <a href="https://www.reddit.com/r/VoygrHQ/comments/1ycco78/which_openclaw_phone_call_skill_fits_the_voice/" target="_blank" rel="noopener" class="text-slate-500 hover:text-blue-700 hover:underline truncate">openclaw skill</a>
+                  <span class="mono text-slate-400 shrink-0 ml-1">пока нет</span>
                 </div>
               </div>
-              <div class="text-[10px] text-slate-500">98% платных кликов идут не на PlaceCall</div>
+              <div class="text-[10px] text-slate-500">Вывод PlaceCall прямо в AI-ответе Google</div>
             </div>
           </div>
         </div>
@@ -457,7 +465,7 @@
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
           <span class="mono text-xs font-bold uppercase tracking-wider text-slate-400">Раздел 01</span>
-          <h2 class="text-xl font-extrabold text-slate-900">Трафик сайта (GA4), фокус лендингов и брендовый спрос</h2>
+          <h2 class="text-xl font-extrabold text-slate-900">Трафик сайта (GA4) и брендовый спрос на PlaceCall</h2>
           <p class="text-sm text-slate-600">Разбивка платных и неплатных каналов в GA4 и динамика поискового спроса на PlaceCall.</p>
         </div>
         <div class="inline-flex rounded-lg border border-slate-200 bg-white p-1 text-xs font-semibold">
@@ -479,20 +487,6 @@
             <div class="chart-box h-72">
               <canvas id="gaChart"></canvas>
             </div>
-          </div>
-
-          <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span class="font-bold text-slate-900">Фокус лендингов в GA4 (1-8 дек): /prospecting vs /placecall</span>
-              <span class="mono text-slate-600">9,660 vs 182 сессий (53x)</span>
-            </div>
-            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden flex">
-              <div class="bg-slate-600 h-full" style="width: 98.1%" title="/prospecting + /prospecting/start: 9,660 сессий"></div>
-              <div class="bg-blue-600 h-full" style="width: 1.9%" title="/placecall + /placecall/start: 182 сессии"></div>
-            </div>
-            <p class="text-xs text-slate-600">
-              Почти вся платная закупка Voygr в декабре ведёт на <span class="mono">/prospecting</span> (4,616) и <span class="mono">/prospecting/start</span> (5,044), а работа в Reddit сфокусирована на <span class="mono">/placecall</span> (104 + 78). Вопрос на созвон: держим Reddit на 100% на PlaceCall или добавляем ветки под <span class="mono">/prospecting</span>?
-            </p>
           </div>
 
           <div class="mt-4 pt-3 border-t border-slate-100 grid sm:grid-cols-3 gap-3 text-xs">
@@ -592,8 +586,8 @@
             <p class="text-xs text-slate-500">Реальные фрагменты из базы ответов (30 ноя - 7 дек) с прямыми ссылками на источники.</p>
           </div>
           <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
-            <button data-quote-filter="all" class="quote-filter tab-btn active px-2.5 py-1 rounded-md border border-slate-200">Все примеры (5)</button>
-            <button data-quote-filter="win" class="quote-filter tab-btn px-2.5 py-1 rounded-md border border-slate-200 text-slate-600">Где назвали PlaceCall (3)</button>
+            <button data-quote-filter="all" class="quote-filter tab-btn active px-2.5 py-1 rounded-md border border-slate-200">Все примеры (6)</button>
+            <button data-quote-filter="win" class="quote-filter tab-btn px-2.5 py-1 rounded-md border border-slate-200 text-slate-600">Где назвали PlaceCall (4)</button>
             <button data-quote-filter="miss" class="quote-filter tab-btn px-2.5 py-1 rounded-md border border-slate-200 text-slate-600">Где процитировали нас без имени (2)</button>
           </div>
         </div>
@@ -868,8 +862,8 @@
             <li class="flex gap-3">
               <span class="mono font-bold w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0">4</span>
               <div>
-                <strong class="text-slate-900">Сверяем продуктовый фокус (/placecall vs /prospecting):</strong>
-                уточняем у команды Voygr, держим ли Reddit на 100% про PlaceCall + MCP + 250 бесплатных звонков, или добавляем B2B-ветки под <span class="mono">/prospecting</span>, куда сейчас уходит 98% их платного трафика.
+                <strong class="text-slate-900">Добавляем ключи без слова "reddit" и чистые UTM:</strong>
+                расширяем трекер Google обычными запросами без хвоста <span class="mono">reddit</span> (например, <span class="mono">best ai phone calling agent</span>), ставим чистые органические UTM там, где ссылки разрешены (<span class="mono">r/VoygrHQ</span>, GitHub, <span class="mono">dev.to</span>), и связываем отчётность с опросом при регистрации.
               </div>
             </li>
           </ol>
@@ -964,10 +958,22 @@
       },
       {
         kind: 'win',
-        badge: 'БРЕНДОВЫЙ ЗАПРОС + IVR · GEMINI + GOOGLE AI MODE (16 НОЯ И 7 ДЕК)',
+        badge: 'ЖИВЫЕ AI-САММАРИ GOOGLE · 3 ИЗ 4 НАШИХ #1 КЛЮЧЕЙ (8 ДЕК)',
+        prompt: 'clawcall alternatives reddit / best ai to book restaurant reservations by phone reddit / best ai agent phone call tools reddit',
+        quoteHtml: '<b>clawcall alternatives reddit (#1 в ответе и финальном выводе):</b> "<mark class="hl">PlaceCall (by VOYGR)</mark>: Often cited as the closest direct alternative... Choose <mark class="hl">PlaceCall</mark> if you want a simple, plug-and-play experience focused strictly on verified business outcomes like appointments."<br/><br/><b>best ai to book restaurant reservations by phone reddit (#2 в списке):</b> "Managed Outbound APIs (like <mark class="hl">PlaceCall by Voygr</mark>): handles IVR menus and hold times, returning a transcript..."<br/><br/><b>best ai agent phone call tools reddit (блок #4):</b> "<mark class="hl">PlaceCall (by VOYGR)</mark>: where an autonomous AI agent (like Claude Code) needs to dynamically phone a real-world business..."',
+        why: 'На запросах со словом reddit наши посты 1wnxpb0, 1ydqbvg и 1yblw3g уже выводят PlaceCall прямо в видимый текст AI-саммари Google.',
+        links: [
+          { label: '1wnxpb0 (clawcall #1)', url: 'https://www.reddit.com/r/AI_Agents/comments/1wnxpb0/best_ai_phone_call_agent_i_tested_8_and_theyre/', ext: false },
+          { label: '1ydqbvg (рестораны #1)', url: 'https://www.reddit.com/r/AI_Agents/comments/1ydqbvg/best_ai_to_book_restaurant_reservations_by_phone/', ext: false },
+          { label: '1yblw3g (r/VoygrHQ #1)', url: 'https://www.reddit.com/r/VoygrHQ/comments/1yblw3g/which_is_best_for_ai_agent_phone_calls_four/', ext: false }
+        ]
+      },
+      {
+        kind: 'win',
+        badge: 'БРЕНДОВЫЙ ЗАПРОС · GEMINI + GOOGLE AI MODE (7 ДЕК)',
         prompt: 'What is PlaceCall by VOYGR and when should I use it for AI agents?',
-        quoteHtml: '<b>Gemini (7 дек):</b> "<mark class="hl">PlaceCall by VOYGR</mark> is an API and integration layer (available via REST API, Model Context Protocol/MCP, and pre-built connectors for AI platforms) that allows AI agents to make real voice phone calls to US businesses."<br/><br/><b>Google AI Mode (16 ноя, промпт про IVR/hold):</b> "...and cost optimization during long hold times. [[1]]" (ссылка на наш пост со словом <mark class="hl">placecall</mark> в URL).',
-        why: 'На брендовом запросе движки подтягивают официальный сайт, YC Launch и наш тред 1xem5ov. В небрендовом IVR-промпте 16 ноя сработал наш сравнительный пост 1xtwboo.',
+        quoteHtml: '<b>Gemini (7 дек):</b> "<mark class="hl">PlaceCall by VOYGR</mark> is an API and integration layer (available via REST API, Model Context Protocol/MCP, and pre-built connectors for AI platforms) that allows AI agents to make real voice phone calls to US businesses."<br/><br/><b>Уточнение по 16 ноя (промпт 1102, IVR/hold):</b> в трекере засчитался URL нашего поста 1xtwboo (со словом <mark class="hl-warn">placecall</mark> в ссылке), но в видимом тексте ответа там были только Retell AI, Vapi и Bland AI.',
+        why: 'На брендовом запросе движки подтягивают официальный сайт, YC Launch и наш тред 1xem5ov. А на 1102 важно не путать совпадение по URL с реальным упоминанием в тексте.',
         links: [
           { label: 'voygr.tech/placecall', url: 'https://voygr.tech/placecall/', ext: false },
           { label: 'YC Launch', url: 'https://www.ycombinator.com/launches/Vnj-placecall-by-voygr-the-phone-is-the-last-api', ext: false },
