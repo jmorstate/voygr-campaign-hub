@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VOYGR / PlaceCall — Real Growth Recap (Dec 2026)</title>
+  <title>VOYGR / PlaceCall - Реальные цифры роста (8 дек 2026)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,22 +31,59 @@
       border-radius: 14px;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
-    .tab-btn {
-      transition: all 0.15s ease;
-    }
+    .tab-btn { transition: all 0.15s ease; }
     .tab-btn.active {
-      background: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
+      background: #0f172a !important;
+      color: #ffffff !important;
+      border-color: #0f172a !important;
     }
-    .nav-pill:hover {
+    .view-btn.active {
+      background: #0f172a !important;
+      color: #ffffff !important;
+    }
+    .chart-box { position: relative; width: 100%; }
+    mark.hl {
+      background: #dbeafe;
+      color: #1e3a8a;
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+    mark.hl-warn {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+    a.post-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    a.post-chip:hover {
+      background: #dbeafe;
+      border-color: #60a5fa;
+    }
+    a.post-chip.ext {
+      background: #f8fafc;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+    a.post-chip.ext:hover {
       background: #e2e8f0;
-      color: #0f172a;
     }
-    .chart-box {
-      position: relative;
-      width: 100%;
-    }
+    .section-hidden { display: none !important; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
@@ -54,148 +91,152 @@
 </head>
 <body class="antialiased selection:bg-blue-100 selection:text-blue-900">
 
-  <!-- Sticky Top Bar -->
+  <!-- Sticky Top Bar with Focus Tabs -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center font-mono font-bold text-sm">V</div>
         <div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
             <span class="font-extrabold tracking-tight text-slate-900 text-base">VOYGR / PlaceCall</span>
-            <span class="mono text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">DATA AUDIT · DEC 7, 2026</span>
+            <span class="mono text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">СРЕЗ: 8 ДЕК 2026</span>
           </div>
-          <p class="text-xs text-slate-500">Mentioned MCP + Supabase + GA4 (voygr-property) + MultiAnt logs</p>
+          <p class="text-xs text-slate-500">Данные из Mentioned MCP + Supabase + GA4 (voygr-property) + MultiAnt</p>
         </div>
       </div>
 
-      <nav class="flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-600">
-        <a href="#truth" class="nav-pill px-2.5 py-1.5 rounded-lg">Real vs Noise</a>
-        <a href="#traffic" class="nav-pill px-2.5 py-1.5 rounded-lg">GA4 & Brand Search</a>
-        <a href="#ai-search" class="nav-pill px-2.5 py-1.5 rounded-lg">AI Search & Citations</a>
-        <a href="#serp" class="nav-pill px-2.5 py-1.5 rounded-lg">Google #1 SERPs</a>
-        <a href="#reddit" class="nav-pill px-2.5 py-1.5 rounded-lg">Reddit Work & Views</a>
-        <a href="#next" class="nav-pill px-2.5 py-1.5 rounded-lg">Scorecard & Next</a>
-      </nav>
+      <!-- Focus Mode View Switcher -->
+      <div class="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-xl border border-slate-200 text-xs font-semibold">
+        <button data-view="all" class="view-btn active px-2.5 py-1.5 rounded-lg text-slate-600">Всё сразу</button>
+        <button data-view="summary" class="view-btn px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">1. Суть и план</button>
+        <button data-view="traffic" class="view-btn px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">2. GA4 и спрос</button>
+        <button data-view="ai" class="view-btn px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">3. AI и цитаты</button>
+        <button data-view="posts" class="view-btn px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">4. Google #1 и посты (64)</button>
+      </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-10">
 
-    <!-- HERO + REAL VS NOISE -->
-    <section id="truth" class="space-y-6">
+    <!-- =================================================================== -->
+    <!-- BLOCK 1: SUMMARY & REAL VS NOISE                                    -->
+    <!-- =================================================================== -->
+    <section data-block="summary" class="space-y-6">
       <div class="max-w-3xl space-y-2">
         <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
-          What growth Voygr actually has — without vanity numbers
+          Какой рост у Voygr есть на самом деле (без красивых сказок)
         </h1>
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-          Plain read of every tracked metric through <span class="mono font-semibold text-slate-800">Dec 7, 2026</span>.
-          Separates organic Reddit/SEO/AI gains from paid ad spikes, explains why GA4 undercounts Reddit, and pinpoints the exact bottleneck between winning <span class="font-semibold text-slate-800">#1 AI citations</span> and winning <span class="font-semibold text-slate-800">unbranded AI recommendations</span>.
+          Честная сверка всех метрик на <span class="mono font-semibold text-slate-800">8 декабря 2026</span>.
+          Отделяем органический эффект Reddit, SEO и AI-поиска от платной рекламы в X/Reddit, показываем дословные цитаты из ответов нейросетей и даём прямые ссылки на каждый пост.
         </p>
       </div>
 
-      <!-- 5 Core Verified KPIs -->
+      <!-- 5 Core Live Dec 8 KPIs -->
       <div class="grid grid-cols-2 lg:grid-cols-5 gap-3.5">
         <div class="card p-4">
           <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
-            <span>Google #1 Own Posts</span>
-            <span class="mono text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">+3 vs Dec 1</span>
+            <span>Просмотры постов</span>
+            <span class="mono text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">18.4k за 8д дек</span>
           </div>
           <div class="mt-2 flex items-baseline gap-1.5">
-            <span class="mono text-3xl font-extrabold text-slate-900">8</span>
-            <span class="mono text-sm text-slate-400">/ 21</span>
+            <span class="mono text-3xl font-extrabold text-slate-900">112.8k</span>
           </div>
-          <p class="mt-1.5 text-xs text-slate-500 leading-snug">Tracked keywords where <strong>our own thread</strong> is the #1 Reddit result on Google.</p>
+          <p class="mt-1.5 text-xs text-slate-500 leading-snug">Окт 63.8k (был 1 вирус на 49k), Ноя 30.7k, Дек 1-8 уже 18.4k (темп ~69k/мес).</p>
         </div>
 
         <div class="card p-4">
           <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
-            <span>AI Reddit Citation Share</span>
-            <span class="mono text-blue-700 bg-blue-50 border border-blue-200 px-1.5 py-0.5 rounded">Dec 7 run</span>
+            <span>Доля цитат Reddit в AI</span>
+            <span class="mono text-blue-700 bg-blue-50 border border-blue-200 px-1.5 py-0.5 rounded">Скан 7 дек</span>
           </div>
           <div class="mt-2 flex items-baseline gap-1.5">
             <span class="mono text-3xl font-extrabold text-slate-900">70%</span>
-            <span class="mono text-xs text-slate-400">(7 of 10)</span>
+            <span class="mono text-xs text-slate-400">(7 из 10)</span>
           </div>
-          <p class="mt-1.5 text-xs text-slate-500 leading-snug">Of all Reddit sources pulled by ChatGPT, Gemini & Google AI Mode on Dec 7, 7 were ours.</p>
+          <p class="mt-1.5 text-xs text-slate-500 leading-snug">7 из 10 всех Reddit-источников, которые подтянули ChatGPT, Gemini и Google AI, были нашими.</p>
         </div>
 
         <div class="card p-4">
           <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
-            <span>Reddit Post Views</span>
-            <span class="mono text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">18k Dec 1–7</span>
+            <span>Наши посты в Google #1</span>
+            <span class="mono text-slate-700 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded">8 дек: 4 (7 дек: 8)</span>
           </div>
           <div class="mt-2 flex items-baseline gap-1.5">
-            <span class="mono text-3xl font-extrabold text-slate-900">112.5k</span>
+            <span class="mono text-3xl font-extrabold text-slate-900">4</span>
+            <span class="mono text-sm text-slate-400">/ 21</span>
           </div>
-          <p class="mt-1.5 text-xs text-slate-500 leading-snug">Measured post views since Oct across 110 tracked posts & comments (excludes sub visits).</p>
+          <p class="mt-1.5 text-xs text-slate-500 leading-snug">На всех 21 ключах в Google #1 стоит Reddit. Сегодня 4 наши (включая 2 из r/VoygrHQ), позиции ротируются 4-8/21.</p>
         </div>
 
         <div class="card p-4">
           <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
-            <span>"PlaceCall" Searches</span>
-            <span class="mono text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">+88% vs H1</span>
+            <span>Поиск "PlaceCall"</span>
+            <span class="mono text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">+88% к 1П</span>
           </div>
           <div class="mt-2 flex items-baseline gap-1.5">
             <span class="mono text-3xl font-extrabold text-slate-900">320</span>
-            <span class="mono text-xs text-slate-400">/mo (Oct)</span>
+            <span class="mono text-xs text-slate-400">/мес (окт)</span>
           </div>
-          <p class="mt-1.5 text-xs text-slate-500 leading-snug">Up from 140–170/mo (Nov '25–Jun '26). Nov Google Ads volume not published yet.</p>
+          <p class="mt-1.5 text-xs text-slate-500 leading-snug">Рост с 140-170/мес (ноя 2025 - июн 2026). Данные Google за ноябрь ещё не вышли.</p>
         </div>
 
         <div class="card p-4 col-span-2 lg:col-span-1">
           <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
-            <span>Reddit Share of Voice</span>
-            <span class="mono text-slate-700 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded">#2 overall</span>
+            <span>Доля голоса в Reddit</span>
+            <span class="mono text-blue-700 bg-blue-50 border border-blue-200 px-1.5 py-0.5 rounded">#2 в нише</span>
           </div>
           <div class="mt-2 flex items-baseline gap-1.5">
             <span class="mono text-3xl font-extrabold text-slate-900">60</span>
-            <span class="mono text-xs text-slate-400">in 44 threads</span>
+            <span class="mono text-xs text-slate-400">в 44 тредах</span>
           </div>
-          <p class="mt-1.5 text-xs text-slate-500 leading-snug">Behind Vapi (209), ahead of Retell AI (40), Bland AI (22), and ClawCall (18).</p>
+          <p class="mt-1.5 text-xs text-slate-500 leading-snug">Чистые валидированные упоминания в целевых сабах: сразу после Vapi (209), выше Retell (40) и Bland (22).</p>
         </div>
       </div>
 
-      <!-- 3-Column Blunt Reality Check -->
+      <!-- 3-Column Blunt Reality Check (with every post linked!) -->
       <div class="grid md:grid-cols-3 gap-4">
         <div class="card p-5 border-l-4 border-l-emerald-500">
-          <div class="mono text-[11px] font-bold uppercase tracking-wider text-emerald-700">1. What is genuinely working</div>
+          <div class="mono text-[11px] font-bold uppercase tracking-wider text-emerald-700">1. Что реально работает</div>
           <ul class="mt-2.5 space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <li>• <strong>Fast Google & AI indexing:</strong> Our Dec 5 restaurant post (<span class="mono text-xs">1ydqbvg</span>) hit Google #1 and Google AI Mode #1 in <strong>under 48 hours</strong>.</li>
-            <li>• <strong>First repeat unbranded AI win:</strong> Gemini & Google AI Mode both named PlaceCall #1 on Nov 30 & Dec 7 for calling US businesses + returning transcripts.</li>
-            <li>• <strong>Compounding reach:</strong> 10 older threads added +1,637 views in Week 49; r/PromptEngineering hit 14k views in 5 days.</li>
+            <li>• <strong>Индексация за &lt;48 часов:</strong> наш пост от 5 дек о брони ресторанов <a class="post-chip" href="https://www.reddit.com/r/AI_Agents/comments/1ydqbvg/best_ai_to_book_restaurant_reservations_by_phone/" target="_blank" rel="noopener">1ydqbvg</a> уже 7 дек встал #1 в Google и #1 в Google AI Mode.</li>
+            <li>• <strong>Первый стабильный небрендовый AI-выигрыш:</strong> Gemini и Google AI Mode две недели подряд (30 ноя и 7 дек) ставят PlaceCall на #1 по запросу про API звонков с транскриптом.</li>
+            <li>• <strong>r/VoygrHQ работает как SEO-слой:</strong> 8 дек два наших гайда <a class="post-chip" href="https://www.reddit.com/r/VoygrHQ/comments/1yblw3g/which_is_best_for_ai_agent_phone_calls_four/" target="_blank" rel="noopener">1yblw3g</a> и <a class="post-chip" href="https://www.reddit.com/r/VoygrHQ/comments/1ycco78/which_openclaw_phone_call_skill_fits_the_voice/" target="_blank" rel="noopener">1ycco78</a> вышли на Google #1.</li>
           </ul>
         </div>
 
         <div class="card p-5 border-l-4 border-l-amber-500">
-          <div class="mono text-[11px] font-bold uppercase tracking-wider text-amber-700">2. What is NOT organic growth</div>
+          <div class="mono text-[11px] font-bold uppercase tracking-wider text-amber-700">2. Что НЕ является нашим органическим ростом</div>
           <ul class="mt-2.5 space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <li>• <strong>GA4 site traffic spike (21.7k Nov):</strong> 85–89% is paid Twitter ads (<span class="mono text-xs">twitter / cpc</span>).</li>
-            <li>• <strong>GA4 Reddit traffic (209 total):</strong> 201 of 209 sessions are tagged <span class="mono text-xs">reddit / cpc</span> (paid). Organic Reddit referrals read as ~0 in GA4 because dev subs ban links.</li>
-            <li>• <strong>Branded AI mentions:</strong> 6 of our 8 Dec 7 AI mentions are on the 2 prompts that already say "PlaceCall" in the question.</li>
+            <li>• <strong>Скачок трафика сайта (21.7k ноя, 10.7k дек 1-8):</strong> на 85-89% это платная реклама <span class="mono text-xs">twitter / cpc</span>, причём 9,660 сессий в декабре идут на <span class="mono text-xs">/prospecting</span> (и только 182 на <span class="mono text-xs">/placecall</span>).</li>
+            <li>• <strong>Reddit-сессии в GA4 (259 всего):</strong> 251 из 259 помечены <span class="mono text-xs">reddit / cpc</span> (реклама). Органика из Reddit в GA4 почти не видна, так как дев-сабы режут прямые ссылки.</li>
+            <li>• <strong>Брендовые AI-ответы:</strong> 6 из 8 упоминаний на 7 дек приходятся на 2 промпта, где слово "PlaceCall" уже в самом вопросе.</li>
           </ul>
         </div>
 
         <div class="card p-5 border-l-4 border-l-blue-600">
-          <div class="mono text-[11px] font-bold uppercase tracking-wider text-blue-700">3. The single biggest bottleneck</div>
+          <div class="mono text-[11px] font-bold uppercase tracking-wider text-blue-700">3. Главный затык прямо сейчас</div>
           <ul class="mt-2.5 space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <li>• <strong>Citations aren't converting to mentions:</strong> On Dec 7, AI engines cited our threads at <strong>#1–#2</strong> on 4 unbranded prompts — and named PlaceCall in <strong>0 of those 4 answers</strong>.</li>
-            <li>• <strong>Why:</strong> Either PlaceCall sat too low in our OP post (<span class="mono text-xs">1ydqbvg</span>, <span class="mono text-xs">1x6dlqu</span>), or we only left a comment on a 3rd-party thread (<span class="mono text-xs">1wanylh</span>, <span class="mono text-xs">1usjxob</span>) and the LLM only read the OP.</li>
+            <li>• <strong>Цитата есть, названия бренда нет:</strong> 7 дек AI-поисковики процитировали наши треды на 4 небрендовых промптах (места #1, #1, #2, #9), но ни в одном из них не назвали PlaceCall.</li>
+            <li>• <strong>Две точные причины:</strong> в наших постах <a class="post-chip" href="https://www.reddit.com/r/AI_Agents/comments/1ydqbvg/best_ai_to_book_restaurant_reservations_by_phone/" target="_blank" rel="noopener">1ydqbvg</a> и <a class="post-chip" href="https://www.reddit.com/r/AI_Agents/comments/1x6dlqu/best_ai_phone_agent_round_3_interruptions_and_a/" target="_blank" rel="noopener">1x6dlqu</a> PlaceCall не вынесен в топ-2 абзаца; а в <a class="post-chip ext" href="https://www.reddit.com/r/AI_Agents/comments/1wanylh/whats_actually_the_best_ai_voice_agent_for/" target="_blank" rel="noopener">1wanylh</a> и <a class="post-chip ext" href="https://www.reddit.com/r/AI_Agents/comments/1usjxob/building_an_ai_agent_that_makes_real_phone_calls/" target="_blank" rel="noopener">1usjxob</a> у нас только комментарий, а LLM читает шапку чужого поста.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 1: GA4 TRAFFIC & BRAND SEARCH -->
-    <section id="traffic" class="space-y-4">
+    <!-- =================================================================== -->
+    <!-- BLOCK 2: GA4 TRAFFIC, /PROSPECTING VS /PLACECALL & BRAND SEARCH     -->
+    <!-- =================================================================== -->
+    <section data-block="traffic" class="space-y-4">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <span class="mono text-xs font-bold uppercase tracking-wider text-slate-400">Section 01</span>
-          <h2 class="text-xl font-extrabold text-slate-900">Website Traffic (GA4) vs. Branded Demand</h2>
-          <p class="text-sm text-slate-600">Why judging Reddit by GA4 referral clicks misses the picture — and what the real traffic split looks like.</p>
+          <span class="mono text-xs font-bold uppercase tracking-wider text-slate-400">Раздел 01</span>
+          <h2 class="text-xl font-extrabold text-slate-900">Трафик сайта (GA4), фокус лендингов и брендовый спрос</h2>
+          <p class="text-sm text-slate-600">Почему клики из Reddit в GA4 почти нулевые, куда на самом деле идёт платный трафик Voygr, и как растёт чистый спрос на PlaceCall.</p>
         </div>
         <div class="inline-flex rounded-lg border border-slate-200 bg-white p-1 text-xs font-semibold">
-          <button id="btnGaAll" class="tab-btn active px-3 py-1.5 rounded-md">All Traffic (incl. Paid Ads)</button>
-          <button id="btnGaOrg" class="tab-btn px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900">Strip Paid Ads (Organic + Direct)</button>
+          <button id="btnGaAll" class="tab-btn active px-3 py-1.5 rounded-md">Весь трафик (с рекламой)</button>
+          <button id="btnGaOrg" class="tab-btn px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900">Убрать рекламу (органика + Direct)</button>
         </div>
       </div>
 
@@ -205,8 +246,8 @@
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
-                <h3 id="gaChartTitle" class="font-bold text-slate-900 text-sm">GA4 Monthly Sessions — Paid Ads vs. Non-Paid Channels</h3>
-                <p id="gaChartSub" class="text-xs text-slate-500">Jul 1 – Dec 7, 2026 (Dec is 7 days only). Paid X/Twitter ads drive ~86% of total sessions.</p>
+                <h3 id="gaChartTitle" class="font-bold text-slate-900 text-sm">Сессии GA4 по месяцам: платная реклама vs неплатные каналы</h3>
+                <p id="gaChartSub" class="text-xs text-slate-500">1 июл - 8 дек 2026 (декабрь = первые 8 дней). ~85-89% сессий даёт twitter / cpc.</p>
               </div>
               <span class="mono text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded">GA4: voygr-property</span>
             </div>
@@ -215,21 +256,36 @@
             </div>
           </div>
 
-          <div class="mt-4 pt-4 border-t border-slate-100 grid sm:grid-cols-3 gap-3 text-xs">
+          <!-- Landing page split alert -->
+          <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-slate-900">Важный вопрос для созвона: куда идёт трафик в GA4 (1-8 дек)</span>
+              <span class="mono text-slate-600">/prospecting: 9,660 vs /placecall: 182 (53x разница)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden flex">
+              <div class="bg-slate-600 h-full" style="width: 98.1%" title="/prospecting + /prospecting/start: 9,660 сессий"></div>
+              <div class="bg-blue-600 h-full" style="width: 1.9%" title="/placecall + /placecall/start: 182 сессии"></div>
+            </div>
+            <p class="text-xs text-slate-600">
+              Почти вся платная закупка Voygr в декабре ведёт на <span class="mono">/prospecting</span> (4,616) и <span class="mono">/prospecting/start</span> (5,044), а наша работа в Reddit на 100% сфокусирована на <span class="mono">/placecall</span> (104 + 78). Стоит прямо спросить у Влада и Ярика: оставляем Reddit только на PlaceCall или добавляем ветки под <span class="mono">/prospecting</span>?
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 grid sm:grid-cols-3 gap-3 text-xs">
             <div class="bg-slate-50 rounded-lg p-3">
-              <div class="font-semibold text-slate-700">Direct traffic (~2.5× up)</div>
-              <div class="mono text-base font-bold text-slate-900 mt-0.5">831 → 2,060<span class="text-xs font-normal text-slate-500">/mo</span></div>
-              <p class="text-slate-500 mt-1">Pacing ~2,400 in Dec. Mixes brand lookups from Twitter ads + dark social / Reddit app traffic.</p>
+              <div class="font-semibold text-slate-700">Direct-трафик (~2.5x рост)</div>
+              <div class="mono text-base font-bold text-slate-900 mt-0.5">831 -&gt; 2,060<span class="text-xs font-normal text-slate-500">/мес</span></div>
+              <p class="text-slate-500 mt-1">В дек 1-8 уже 605 (темп ~2,300). Сюда падают прямые заходы с мобильного Reddit и память после X.</p>
             </div>
             <div class="bg-slate-50 rounded-lg p-3">
-              <div class="font-semibold text-slate-700">Organic Reddit in GA4</div>
-              <div class="mono text-base font-bold text-amber-700 mt-0.5">8 <span class="text-xs font-normal text-slate-500">of 209 sessions</span></div>
-              <p class="text-slate-500 mt-1">201 sessions are tagged <span class="mono">reddit/cpc</span>. Dev subs remove links, so organic clicks don't show up here.</p>
+              <div class="font-semibold text-slate-700">Органика Reddit в GA4</div>
+              <div class="mono text-base font-bold text-amber-700 mt-0.5">8 <span class="text-xs font-normal text-slate-500">из 259 сессий</span></div>
+              <p class="text-slate-500 mt-1">251 сессия имеет метку <span class="mono">reddit / cpc</span> (84 ноя + 167 дек). Нельзя приписывать их органике.</p>
             </div>
             <div class="bg-slate-50 rounded-lg p-3">
-              <div class="font-semibold text-slate-700">Organic AI Referrals</div>
-              <div class="mono text-base font-bold text-slate-900 mt-0.5">46 <span class="text-xs font-normal text-slate-500">in 6 months</span></div>
-              <p class="text-slate-500 mt-1">ChatGPT 38, Gemini 4, Claude 2, Kagi 2. Flat at 5–13/mo. (<span class="mono">chatgpt/paid</span> = 385 paid ads.)</p>
+              <div class="font-semibold text-slate-700">Органика из AI в GA4</div>
+              <div class="mono text-base font-bold text-slate-900 mt-0.5">46 <span class="text-xs font-normal text-slate-500">за полгода</span></div>
+              <p class="text-slate-500 mt-1">ChatGPT 38, Gemini 4, Claude 2, Kagi 2 (ровно 5-13/мес). Ещё 385 сессий это <span class="mono">chatgpt / paid</span>.</p>
             </div>
           </div>
         </div>
@@ -238,10 +294,10 @@
         <div class="card p-5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-1">
-              <h3 class="font-bold text-slate-900 text-sm">"PlaceCall" Google Searches</h3>
+              <h3 class="font-bold text-slate-900 text-sm">Поисковый спрос "PlaceCall"</h3>
               <span class="mono text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">+88%</span>
             </div>
-            <p class="text-xs text-slate-500 mb-3">Monthly US Google search volume for exact product name (Nov 2025 – Oct 2026).</p>
+            <p class="text-xs text-slate-500 mb-3">Частотность точного названия продукта в Google США (ноя 2025 - окт 2026).</p>
             <div class="chart-box h-52">
               <canvas id="brandSearchChart"></canvas>
             </div>
@@ -249,38 +305,38 @@
 
           <div class="mt-4 space-y-2.5 text-xs">
             <div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-900">
-              <strong>Why we ignore "VOYGR" search volume:</strong> It sits flat at <span class="mono">60,500/mo</span> every month — polluted by unrelated "Voyager" queries. <span class="mono font-semibold">PlaceCall</span> is the clean demand signal.
+              <strong>Почему мы не смотрим на запрос "VOYGR":</strong> он стоит мёртво на <span class="mono">60,500/мес</span> каждый месяц из-за шума по другим брендам ("Voyager"). Чистый индикатор интереса это именно <span class="mono font-semibold">PlaceCall</span>.
             </div>
             <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-700">
-              <strong>Data gap to fix on call:</strong> GA4 also shows <span class="mono">vafgbagyl / ffdhfadf</span> (230 sessions) and <span class="mono">0</span> tracked articles. Confirm paid UTMs & rely on the new signup <em>"Where did you hear about us?"</em> field.
+              <strong>Что починить в аналитике:</strong> в GA4 есть мусорный источник <span class="mono">vafgbagyl / ffdhfadf</span> (260 сессий за ноя-дек) и <span class="mono">0</span> отслеживаемых статей. Главный источник правды по лидам: поле <em>"Where did you hear about us?"</em> при регистрации + звёзды GitHub <a class="underline font-semibold text-blue-700" href="https://github.com/voygr-tech/placecall" target="_blank" rel="noopener">voygr-tech/placecall</a>.
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: AI SEARCH VISIBILITY & CITATIONS -->
-    <section id="ai-search" class="space-y-5">
+    <!-- =================================================================== -->
+    <!-- BLOCK 3: AI SEARCH, VERBATIM CITATIONS & 12 ACTIVE PROMPTS          -->
+    <!-- =================================================================== -->
+    <section data-block="ai" class="space-y-5">
       <div>
-        <span class="mono text-xs font-bold uppercase tracking-wider text-slate-400">Section 02</span>
-        <h2 class="text-xl font-extrabold text-slate-900">AI Search: We Win Citations, Not Yet Unbranded Mentions</h2>
-        <p class="text-sm text-slate-600">Tracked across 12 active buyer prompts × 3 engines (ChatGPT, Gemini, Google AI Mode) = 36 answers per run (756 total active-prompt answers since Sep 16).</p>
+        <span class="mono text-xs font-bold uppercase tracking-wider text-slate-400">Раздел 02</span>
+        <h2 class="text-xl font-extrabold text-slate-900">AI-поиск: как именно цитируют PlaceCall и где разрыв</h2>
+        <p class="text-sm text-slate-600">12 активных коммерческих промптов x 3 движка (ChatGPT, Gemini, Google AI Mode) = 36 ответов за прогон (756 ответов с 16 сен).</p>
       </div>
 
       <div class="grid lg:grid-cols-2 gap-5">
         <!-- Timeline Chart -->
         <div class="card p-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div>
-              <h3 class="font-bold text-slate-900 text-sm">AI Search Progression (Sep 16 – Dec 7)</h3>
-              <p class="text-xs text-slate-500">Total mentions vs. unbranded mentions vs. our Reddit threads cited/retrieved per 36-answer run.</p>
-            </div>
+          <div class="mb-3">
+            <h3 class="font-bold text-slate-900 text-sm">Динамика в AI-поиске (16 сен - 7 дек)</h3>
+            <p class="text-xs text-slate-500">Все упоминания VOYGR vs небрендовые упоминания vs наши треды в источниках (из 36 ответов).</p>
           </div>
           <div class="chart-box h-72">
             <canvas id="aiTimelineChart"></canvas>
           </div>
           <div class="mt-3 text-xs text-slate-600 bg-slate-50 rounded-lg p-3 leading-relaxed">
-            <strong>Key inflection:</strong> Unbranded mentions sat at <span class="mono">0</span> for 16 consecutive runs (Sep 16 – Nov 9), then broke through on Nov 16 (<span class="mono">1</span>) and held <span class="mono">2</span> on both Nov 30 and Dec 7. On Dec 7, our threads hit <strong>7 total appearances</strong> (5 cited + 2 retrieved) — 70% of all Reddit sources pulled.
+            <strong>Точка перелома:</strong> небрендовые упоминания держались на <span class="mono">0</span> в 16 прогонах подряд (16 сен - 9 ноя), затем пробились 16 ноя (<span class="mono">1</span>) и закрепились на <span class="mono">2</span> (30 ноя и 7 дек). 7 дек наши треды попали в источники <strong>7 раз</strong> (5 прямых цитат + 2 чтения).
           </div>
         </div>
 
@@ -289,12 +345,12 @@
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
-                <h3 class="font-bold text-slate-900 text-sm">AI Brand Mentions vs. Voice Competitors</h3>
-                <p id="aiCompSub" class="text-xs text-slate-500">Only the 12 active voice-calling prompts (756 answers — paused POI prompts excluded).</p>
+                <h3 class="font-bold text-slate-900 text-sm">Упоминания в AI против конкурентов</h3>
+                <p id="aiCompSub" class="text-xs text-slate-500">Только 12 активных голосовых промптов (756 ответов; старые POI-промпты исключены).</p>
               </div>
               <div class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-[11px] font-semibold">
-                <button id="btnAiAll" class="tab-btn active px-2.5 py-1 rounded-md">All 12 Prompts</button>
-                <button id="btnAiUnbranded" class="tab-btn px-2.5 py-1 rounded-md text-slate-600">Unbranded Only (10)</button>
+                <button id="btnAiAll" class="tab-btn active px-2.5 py-1 rounded-md">Все 12 промптов</button>
+                <button id="btnAiUnbranded" class="tab-btn px-2.5 py-1 rounded-md text-slate-600">Без бренда (10)</button>
               </div>
             </div>
             <div class="chart-box h-72">
@@ -302,23 +358,40 @@
             </div>
           </div>
           <div class="mt-3 text-xs text-slate-600 bg-slate-50 rounded-lg p-3 leading-relaxed">
-            <strong>No-BS read:</strong> Toggle <em>Unbranded Only</em> above. When VOYGR/PlaceCall <em>is</em> named, it appears earliest of any brand (avg <span class="mono">164 chars</span> vs. Vapi <span class="mono">1,277</span>), but 99 of 104 mentions came from the 2 branded prompts. Only <strong>5 mentions</strong> so far are unbranded.
+            <strong>Честный вывод:</strong> нажмите <em>"Без бренда (10)"</em> выше. Когда VOYGR называют, он стоит <strong>самым первым в тексте</strong> (в среднем на <span class="mono">164</span> символе против Vapi <span class="mono">1,277</span>), но 99 из 104 упоминаний идут с 2 брендовых вопросов. Небрендовых пока <strong>5</strong>.
           </div>
         </div>
       </div>
 
-      <!-- Prompt-by-Prompt Dec 7 Diagnostic Table -->
+      <!-- NEW: EXACT VERBATIM WAYS VOYGR / PLACECALL IS CITED -->
       <div class="card p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 class="font-bold text-slate-900 text-sm">All 12 Active AI Prompts — What Happened on Dec 7 & Why</h3>
-            <p class="text-xs text-slate-500">Shows exactly which prompts mention PlaceCall, which cite our Reddit threads without naming us, and what sources actually won.</p>
+            <h3 class="font-bold text-slate-900 text-sm">Как именно нейросети описывают и цитируют VOYGR / PlaceCall (дословные выдержки)</h3>
+            <p class="text-xs text-slate-500">Реальные фрагменты из базы ответов (30 ноя - 7 дек) с точными ссылками на источники, из которых модели берут факты.</p>
           </div>
           <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
-            <button data-prompt-filter="all" class="prompt-filter tab-btn active px-2.5 py-1 rounded-md border border-slate-200">All (12)</button>
-            <button data-prompt-filter="mentioned" class="prompt-filter tab-btn px-2.5 py-1 rounded-md border border-slate-200 text-slate-600">Mentioned Dec 7 (3)</button>
-            <button data-prompt-filter="cited_not_mentioned" class="prompt-filter tab-btn px-2.5 py-1 rounded-md border border-slate-200 text-slate-600">Cited Us, Missed Name (4)</button>
-            <button data-prompt-filter="zero" class="prompt-filter tab-btn px-2.5 py-1 rounded-md border border-slate-200 text-slate-600">0 Activity (5)</button>
+            <button data-quote-filter="all" class="quote-filter tab-btn active px-2.5 py-1 rounded-md border border-slate-200">Все примеры (5)</button>
+            <button data-quote-filter="win" class="quote-filter tab-btn px-2.5 py-1 rounded-md border border-slate-200 text-slate-600">Где назвали PlaceCall (3)</button>
+            <button data-quote-filter="miss" class="quote-filter tab-btn px-2.5 py-1 rounded-md border border-slate-200 text-slate-600">Где процитировали нас без имени (2)</button>
+          </div>
+        </div>
+
+        <div id="quoteCardsGrid" class="grid md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Prompt-by-Prompt Dec 7 Table (EVERY prompt linked to actual posts/sources!) -->
+      <div class="card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm">Все 12 активных промптов: статус 7 дек, ссылки на треды и причина</h3>
+            <p class="text-xs text-slate-500">У каждого промпта привязаны реальные ссылки на процитированные или целевые посты.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+            <button data-prompt-filter="all" class="prompt-filter tab-btn active px-2.5 py-1 rounded-md border border-slate-200">Все (12)</button>
+            <button data-prompt-filter="mentioned" class="prompt-filter tab-btn px-2.5 py-1 rounded-md border border-slate-200 text-slate-600">Есть упоминание 7 дек (3)</button>
+            <button data-prompt-filter="cited_not_mentioned" class="prompt-filter tab-btn px-2.5 py-1 rounded-md border border-slate-200 text-slate-600">Процитировали без имени (4)</button>
+            <button data-prompt-filter="zero" class="prompt-filter tab-btn px-2.5 py-1 rounded-md border border-slate-200 text-slate-600">Пока 0 (5)</button>
           </div>
         </div>
 
@@ -326,259 +399,261 @@
           <table class="w-full text-left border-collapse text-xs">
             <thead>
               <tr class="border-b border-slate-200 text-slate-500 uppercase mono text-[10px]">
-                <th class="py-2.5 pr-3">Prompt</th>
-                <th class="py-2.5 px-2">Type</th>
-                <th class="py-2.5 px-2 text-right">All-Time Mentions</th>
-                <th class="py-2.5 px-2">Dec 7 Status</th>
-                <th class="py-2.5 pl-3">Verified Source / Why</th>
+                <th class="py-2.5 pr-3">Промпт (оригинал)</th>
+                <th class="py-2.5 px-2">Тип</th>
+                <th class="py-2.5 px-2 text-right">Всего</th>
+                <th class="py-2.5 px-2">Статус 7 дек</th>
+                <th class="py-2.5 pl-3">Ссылки на посты и разбор</th>
               </tr>
             </thead>
             <tbody id="promptTableBody" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
 
-        <!-- 3 Verified Mechanics Callout -->
-        <div class="grid md:grid-cols-3 gap-3 pt-2">
+        <!-- 3 Verified Mechanics -->
+        <div class="grid md:grid-cols-3 gap-3 pt-1">
           <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 text-xs text-slate-800">
-            <div class="font-bold text-blue-900 mb-1">1. Why prompt #1101 won unbranded #1</div>
-            Gemini & Google AI Mode both put <strong>PlaceCall (by Voygr) #1</strong> on Nov 30 & Dec 7 by citing Voygr's <a href="https://dev.to/voygr/api-for-ai-agents-to-call-businesses-one-request-to-call-one-to-read-the-answer-34p3" target="_blank" class="underline font-semibold text-blue-700">dev.to API article</a> — not a Reddit post.
+            <div class="font-bold text-blue-900 mb-1">1. Почему промпт #1101 дал #1 без бренда</div>
+            Gemini и Google AI Mode оба поставили <strong>PlaceCall (by Voygr) на #1</strong> (30 ноя и 7 дек), процитировав техстатью Voygr на <a href="https://dev.to/voygr/api-for-ai-agents-to-call-businesses-one-request-to-call-one-to-read-the-answer-34p3" target="_blank" rel="noopener" class="underline font-semibold text-blue-700">dev.to</a>, а не пост в Reddit.
           </div>
           <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 text-xs text-slate-800">
-            <div class="font-bold text-amber-900 mb-1">2. Why comments didn't flip AI mentions</div>
-            On <span class="mono">1wanylh</span> (Gemini #1) and <span class="mono">1usjxob</span> (Google AI #2), our work was a <strong>comment</strong> on someone else's post. Gemini's highlight URL proves it only parsed the OP's table (Retell/Vapi).
+            <div class="font-bold text-amber-900 mb-1">2. Почему комментарии не дают бренд в AI</div>
+            В <a class="post-chip ext" href="https://www.reddit.com/r/AI_Agents/comments/1wanylh/whats_actually_the_best_ai_voice_agent_for/" target="_blank" rel="noopener">1wanylh</a> (Gemini #1) и <a class="post-chip ext" href="https://www.reddit.com/r/AI_Agents/comments/1usjxob/building_an_ai_agent_that_makes_real_phone_calls/" target="_blank" rel="noopener">1usjxob</a> (Google AI #2) у нас комментарий под чужим постом. Ссылка с фрагментом текста Gemini доказывает, что модель вытащила только таблицу автора поста (Retell/Vapi).
           </div>
           <div class="p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-800">
-            <div class="font-bold text-slate-900 mb-1">3. Why ChatGPT has 0 unbranded wins</div>
-            On Dec 7, ChatGPT's automated <span class="mono">searches_run</span> ran <strong>0 Reddit queries</strong> on unbranded prompts. It searched <span class="mono">official documentation</span> + incumbent names (Twilio/Vapi/Retell/Bland/ClawHub).
+            <div class="font-bold text-slate-900 mb-1">3. Почему у ChatGPT 0 небрендовых побед</div>
+            7 дек автоматический трекер ChatGPT сделал <strong>0 запросов по Reddit</strong> на небрендовых вопросах. Он искал <span class="mono">official documentation</span> + имена гигантов (Twilio, Vapi, Retell, Bland, ClawHub). Поэтому нужны docs + <a href="https://github.com/voygr-tech/placecall" target="_blank" rel="noopener" class="underline font-semibold text-blue-700">GitHub</a>.
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: GOOGLE #1 SERP OWNERSHIP -->
-    <section id="serp" class="space-y-4">
-      <div class="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <span class="mono text-xs font-bold uppercase tracking-wider text-slate-400">Section 03</span>
-          <h2 class="text-xl font-extrabold text-slate-900">Google SERP Ownership: 21 / 21 Reddit at #1, 8 Are Ours</h2>
-          <p class="text-sm text-slate-600">Every tracked keyword has a Reddit thread at #1 among Reddit results on Google page one. We grew from <strong>5 own posts (Dec 1) → 8 own posts (Dec 7)</strong>.</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <input id="serpSearch" type="text" placeholder="Filter keywords..." class="text-xs px-3 py-1.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 w-44" />
-          <div class="inline-flex rounded-lg border border-slate-200 bg-white p-1 text-xs font-semibold">
-            <button data-serp-filter="all" class="serp-filter tab-btn active px-2.5 py-1 rounded-md">All (21)</button>
-            <button data-serp-filter="ours" class="serp-filter tab-btn px-2.5 py-1 rounded-md text-slate-600">Our Posts (8)</button>
-            <button data-serp-filter="third" class="serp-filter tab-btn px-2.5 py-1 rounded-md text-slate-600">3rd-Party Gaps (13)</button>
-          </div>
-        </div>
-      </div>
+    <!-- =================================================================== -->
+    <!-- BLOCK 4: GOOGLE #1 SERPS + REDDIT CHARTS + ALL 64 LINKED POSTS      -->
+    <!-- =================================================================== -->
+    <section data-block="posts" class="space-y-6">
 
-      <!-- Ownership Visual Progress Bar -->
-      <div class="card p-4 space-y-2">
-        <div class="flex items-center justify-between text-xs font-semibold">
-          <span class="text-slate-700">SERP #1 Split across 21 Tracked Keywords</span>
-          <span class="mono text-slate-500">8 Ours (38.1%) · 13 Third-Party (61.9%)</span>
-        </div>
-        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden flex">
-          <div class="bg-blue-600 h-full" style="width: 38.1%" title="8 keywords owned by our campaign posts"></div>
-          <div class="bg-slate-300 h-full" style="width: 61.9%" title="13 keywords held by third-party Reddit threads"></div>
-        </div>
-        <p class="text-xs text-slate-500">
-          Note: All 21 keywords currently include <span class="mono">"reddit"</span> at the end. Adding plain non-"reddit" buyer queries (e.g., <span class="mono">best ai phone calling agent</span>) will show true organic Google page-one visibility.
-        </p>
-      </div>
-
-      <div class="card overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase mono text-[10px]">
-                <th class="py-3 px-4">Keyword</th>
-                <th class="py-3 px-3 text-right">Vol/mo</th>
-                <th class="py-3 px-3 text-center">Ownership</th>
-                <th class="py-3 px-4">Ranking #1 Reddit Thread</th>
-              </tr>
-            </thead>
-            <tbody id="serpTableBody" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 4: REDDIT WORK DONE, VIEWS, SOV & COMMUNITY -->
-    <section id="reddit" class="space-y-5">
-      <div>
-        <span class="mono text-xs font-bold uppercase tracking-wider text-slate-400">Section 04</span>
-        <h2 class="text-xl font-extrabold text-slate-900">Reddit Execution, Views, Share of Voice & r/VoygrHQ</h2>
-        <p class="text-sm text-slate-600">What we actually shipped, which subreddits drive search vs. reach, and how r/VoygrHQ performs.</p>
-      </div>
-
-      <!-- 3 Side-by-Side Visual Charts -->
-      <div class="grid lg:grid-cols-3 gap-5">
-        <!-- Monthly Post Views -->
-        <div class="card p-5">
-          <h3 class="font-bold text-slate-900 text-sm">Monthly Tracked Post Views</h3>
-          <p class="text-xs text-slate-500 mb-3">Oct had one 48k viral post; without it, reach grew from 15.8k → 30.7k (Nov) → 18k in 7 days of Dec.</p>
-          <div class="chart-box h-52">
-            <canvas id="redditViewsChart"></canvas>
-          </div>
-        </div>
-
-        <!-- Reddit Share of Voice -->
-        <div class="card p-5">
-          <h3 class="font-bold text-slate-900 text-sm">Reddit Share of Voice (Target Subs)</h3>
-          <p class="text-xs text-slate-500 mb-3">Validated brand mentions across tracked subreddits. VOYGR is #2 behind Vapi.</p>
-          <div class="chart-box h-52">
-            <canvas id="redditSovChart"></canvas>
-          </div>
-        </div>
-
-        <!-- r/VoygrHQ Weekly Traffic -->
-        <div class="card p-5">
-          <div class="flex items-center justify-between mb-1">
-            <h3 class="font-bold text-slate-900 text-sm">r/VoygrHQ Weekly Visits</h3>
-            <span class="mono text-[11px] text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">2 members total</span>
-          </div>
-          <p class="text-xs text-slate-500 mb-3">Mod Insights page views. Woke up in late Nov (163 visits / 20 daily uniques), acting as a guide archive.</p>
-          <div class="chart-box h-52">
-            <canvas id="subTrafficChart"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <!-- Execution Reality Summary Bar -->
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
-        <div class="card p-4">
-          <div class="text-slate-500 font-semibold">Mentioned Tracked Output</div>
-          <div class="mono text-lg font-extrabold text-slate-900 mt-1">66 posts · 47 comments</div>
-          <p class="text-slate-500 mt-1">39 external subreddit posts + 27 guides in <span class="mono">r/VoygrHQ</span>.</p>
-        </div>
-        <div class="card p-4">
-          <div class="text-slate-500 font-semibold">MultiAnt Survival Rate</div>
-          <div class="mono text-lg font-extrabold text-slate-900 mt-1">64.5% <span class="text-xs font-normal text-slate-500">(20/31 posts)</span></div>
-          <p class="text-slate-500 mt-1">Sep 17 – Nov 26 logged external posts: 20 active, 11 mod-removed, plus 100 active comments.</p>
-        </div>
-        <div class="card p-4">
-          <div class="text-slate-500 font-semibold">Subreddit Concentration</div>
-          <div class="mono text-lg font-extrabold text-blue-700 mt-1">r/AI_Agents = 100%</div>
-          <p class="text-slate-500 mt-1">7 of 7 Dec 7 AI citations and 6 of 8 owned #1 Google SERPs came from <span class="mono">r/AI_Agents</span>.</p>
-        </div>
-        <div class="card p-4">
-          <div class="text-slate-500 font-semibold">YouTube in AI Search</div>
-          <div class="mono text-lg font-extrabold text-slate-900 mt-1">0 citations</div>
-          <p class="text-slate-500 mt-1">Dropped from 5–8/run in mid-Oct to 0 on Nov 30 & Dec 7 across all 36 runs.</p>
-        </div>
-      </div>
-
-      <!-- Interactive Top Posts & Citations Explorer -->
-      <div class="card p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
+      <!-- Google #1 SERP Ownership (with Dec 8 vs Dec 7 toggle!) -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h3 class="font-bold text-slate-900 text-sm">Top Live Threads & AI-Cited Work (Interactive Explorer)</h3>
-            <p class="text-xs text-slate-500">Top 25 tracked items by verified views plus all-time AI citation counts across ChatGPT, Gemini, and Google AI Mode.</p>
+            <span class="mono text-xs font-bold uppercase tracking-wider text-slate-400">Раздел 03</span>
+            <h2 class="text-xl font-extrabold text-slate-900">Google #1: 21/21 ключей с Reddit на #1, наши позиции в ротации</h2>
+            <p class="text-sm text-slate-600">На всех 21 отслеживаемых ключах Reddit держит #1 среди Reddit-выдачи. Из-за суточной ротации Google 7 дек у нас было <strong>8/21</strong> своих постов на #1, а в утреннем срезе 8 дек (09:00 UTC) <strong>4/21</strong>, включая сразу два гайда из <span class="mono">r/VoygrHQ</span>.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <input id="postSearch" type="text" placeholder="Search title or subreddit..." class="text-xs px-3 py-1.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 w-48" />
-            <div class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs font-semibold">
-              <button data-post-filter="all" class="post-filter tab-btn active px-2.5 py-1 rounded-md">All</button>
-              <button data-post-filter="ai_cited" class="post-filter tab-btn px-2.5 py-1 rounded-md text-slate-600">AI-Cited</button>
-              <button data-post-filter="ai_agents" class="post-filter tab-btn px-2.5 py-1 rounded-md text-slate-600">r/AI_Agents</button>
-              <button data-post-filter="other" class="post-filter tab-btn px-2.5 py-1 rounded-md text-slate-600">Other Subs</button>
+            <div class="inline-flex rounded-lg border border-slate-200 bg-white p-1 text-xs font-semibold">
+              <button id="btnSerpDec8" class="tab-btn active px-2.5 py-1 rounded-md">Срез 8 дек (4 наших)</button>
+              <button id="btnSerpDec7" class="tab-btn px-2.5 py-1 rounded-md text-slate-600">Срез 7 дек (8 наших)</button>
+            </div>
+            <input id="serpSearch" type="text" placeholder="Поиск ключа..." class="text-xs px-3 py-1.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 w-36" />
+            <div class="inline-flex rounded-lg border border-slate-200 bg-white p-1 text-xs font-semibold">
+              <button data-serp-filter="all" class="serp-filter tab-btn active px-2 py-1 rounded-md">Все</button>
+              <button data-serp-filter="ours" class="serp-filter tab-btn px-2 py-1 rounded-md text-slate-600">Наши</button>
+              <button data-serp-filter="third" class="serp-filter tab-btn px-2 py-1 rounded-md text-slate-600">Чужие</button>
             </div>
           </div>
         </div>
 
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="border-b border-slate-200 text-slate-500 uppercase mono text-[10px]">
-                <th class="py-2.5 pr-3">Thread / Item</th>
-                <th class="py-2.5 px-2">Subreddit</th>
-                <th class="py-2.5 px-2">Published</th>
-                <th class="py-2.5 px-2 text-right">Lifetime Views</th>
-                <th class="py-2.5 pl-2 text-right">AI Citations</th>
-              </tr>
-            </thead>
-            <tbody id="postTableBody" class="divide-y divide-slate-100"></tbody>
-          </table>
+        <div class="card p-4 space-y-2">
+          <div class="flex items-center justify-between text-xs font-semibold">
+            <span id="serpBarLabel" class="text-slate-700">Срез 8 дек (09:00 UTC): 4 наших поста на #1 (2 в r/AI_Agents + 2 в r/VoygrHQ)</span>
+            <span id="serpBarPct" class="mono text-slate-500">4 наших (19.0%) · 17 чужих (81.0%)</span>
+          </div>
+          <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden flex">
+            <div id="serpBarFill" class="bg-blue-600 h-full transition-all duration-300" style="width: 19.0%"></div>
+            <div id="serpBarRest" class="bg-slate-300 h-full transition-all duration-300" style="width: 81.0%"></div>
+          </div>
+          <p class="text-xs text-slate-500">
+            Примечание: все 21 ключа в трекере сейчас заканчиваются на <span class="mono">"reddit"</span>. Чтобы видеть чистую выдачу Google, стоит добавить обычные ключи без слова reddit (например, <span class="mono">best ai phone calling agent</span>).
+          </p>
+        </div>
+
+        <div class="card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase mono text-[10px]">
+                  <th class="py-3 px-4">Ключ в Google</th>
+                  <th class="py-3 px-3 text-right">Запросов/мес</th>
+                  <th class="py-3 px-3 text-center">Чей тред #1</th>
+                  <th class="py-3 px-4">Ссылка на тред в Google #1</th>
+                </tr>
+              </thead>
+              <tbody id="serpTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Side-by-Side Reddit Charts -->
+      <div class="space-y-4">
+        <div>
+          <span class="mono text-xs font-bold uppercase tracking-wider text-slate-400">Раздел 04</span>
+          <h2 class="text-xl font-extrabold text-slate-900">Вся работа в Reddit: просмотры, доля голоса, r/VoygrHQ и полный реестр ссылок</h2>
+          <p class="text-sm text-slate-600">Ниже собраны реальные объёмы, выживаемость и кликабельные ссылки на все 64 уникальных поста и ключевых AI-комментария.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-5">
+          <div class="card p-5">
+            <h3 class="font-bold text-slate-900 text-sm">Просмотры постов по месяцам</h3>
+            <p class="text-xs text-slate-500 mb-3">Без 1 вируса на 48k в окт база выросла с 15.8k -&gt; 30.7k (ноя) -&gt; 18.4k за первые 8 дней дек.</p>
+            <div class="chart-box h-52"><canvas id="redditViewsChart"></canvas></div>
+          </div>
+
+          <div class="card p-5">
+            <h3 class="font-bold text-slate-900 text-sm">Share of Voice в целевых сабах</h3>
+            <p class="text-xs text-slate-500 mb-3">Только валидированные упоминания в активных сабах (без мусорных срабатываний и без своего саба).</p>
+            <div class="chart-box h-52"><canvas id="redditSovChart"></canvas></div>
+          </div>
+
+          <div class="card p-5">
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="font-bold text-slate-900 text-sm">Визиты в r/VoygrHQ по неделям</h3>
+              <span class="mono text-[11px] text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">2 подписчика всего</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-3">Это не комьюнити, а индексируемая база гайдов без банов: уже дала 2 места #1 в Google сегодня.</p>
+            <div class="chart-box h-52"><canvas id="subTrafficChart"></canvas></div>
+          </div>
+        </div>
+
+        <!-- Execution Summary Strip -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
+          <div class="card p-4">
+            <div class="text-slate-500 font-semibold">Объём публикаций</div>
+            <div class="mono text-lg font-extrabold text-slate-900 mt-1">66 постов · 49 комментов</div>
+            <p class="text-slate-500 mt-1">39 внешних постов + 27 гайдов в <span class="mono">r/VoygrHQ</span> (включая 2 свежих MCP-поста 8 дек: <a class="post-chip" href="https://www.reddit.com/r/opensourcealternative/comments/1yg5j4m/" target="_blank" rel="noopener">1yg5j4m</a> и <a class="post-chip" href="https://www.reddit.com/r/SideProject/comments/1yfyd4y/" target="_blank" rel="noopener">1yfyd4y</a>).</p>
+          </div>
+          <div class="card p-4">
+            <div class="text-slate-500 font-semibold">Выживаемость и качество</div>
+            <div class="mono text-lg font-extrabold text-slate-900 mt-1">64.5% постов · 92.9% ratio</div>
+            <p class="text-slate-500 mt-1">По логу MultiAnt (17 сен - 26 ноя): 20 активных / 11 удалено модерацией, +100 активных комментов. Средний upvote ratio по внешним постам 92.9%.</p>
+          </div>
+          <div class="card p-4">
+            <div class="text-slate-500 font-semibold">Где реально рождается AI-цитирование</div>
+            <div class="mono text-lg font-extrabold text-blue-700 mt-1">r/AI_Agents = 100%</div>
+            <p class="text-slate-500 mt-1">7 из 7 наших AI-цитат 7 дек пришли из <span class="mono">r/AI_Agents</span>. Крупные охваты (14k <a class="post-chip" href="https://www.reddit.com/r/PromptEngineering/comments/1ybaqm6/redteamed_an_outbound_ai_phone_agent_with_2/" target="_blank" rel="noopener">1ybaqm6</a>, 6.8k <a class="post-chip" href="https://www.reddit.com/r/smallbusiness/comments/1y6p3sz/quick_question_for_shop_owners_if_an_automated/" target="_blank" rel="noopener">1y6p3sz</a>) дают узнаваемость, а <span class="mono">r/AI_Agents</span> даёт поиск.</p>
+          </div>
+          <div class="card p-4">
+            <div class="text-slate-500 font-semibold">YouTube в AI-поиске</div>
+            <div class="mono text-lg font-extrabold text-slate-900 mt-1">0 цитат (30 ноя и 7 дек)</div>
+            <p class="text-slate-500 mt-1">Упало с 5-8 видео на прогон в середине октября до 0 в последних двух недельных сканах.</p>
+          </div>
+        </div>
+
+        <!-- FULL DIRECTORY OF ALL 64 LINKED POSTS & AI COMMENTS -->
+        <div class="card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm">Полный реестр публикаций и AI-тредов (64 уникальные ссылки)</h3>
+              <p class="text-xs text-slate-500">Все опубликованные внешние посты, гайды r/VoygrHQ и треды с нашими AI-комментариями. Каждая строка кликабельна.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="postSearch" type="text" placeholder="Поиск по названию или сабу..." class="text-xs px-3 py-1.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 w-52" />
+              <div class="inline-flex flex-wrap rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs font-semibold">
+                <button data-post-filter="all" class="post-filter tab-btn active px-2.5 py-1 rounded-md">Все (64)</button>
+                <button data-post-filter="ai_cited" class="post-filter tab-btn px-2.5 py-1 rounded-md text-slate-600">Цитаты AI (11)</button>
+                <button data-post-filter="g1" class="post-filter tab-btn px-2.5 py-1 rounded-md text-slate-600">Google #1</button>
+                <button data-post-filter="ext" class="post-filter tab-btn px-2.5 py-1 rounded-md text-slate-600">Внешние (39)</button>
+                <button data-post-filter="voygrhq" class="post-filter tab-btn px-2.5 py-1 rounded-md text-slate-600">r/VoygrHQ (19)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto max-h-[540px] overflow-y-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="sticky top-0 bg-white z-10 shadow-sm">
+                <tr class="border-b border-slate-200 text-slate-500 uppercase mono text-[10px]">
+                  <th class="py-2.5 pr-3">Пост / тред (прямая ссылка)</th>
+                  <th class="py-2.5 px-2">Сабреддит</th>
+                  <th class="py-2.5 px-2">Дата</th>
+                  <th class="py-2.5 px-2 text-right">Просмотры</th>
+                  <th class="py-2.5 px-2 text-right">Ratio</th>
+                  <th class="py-2.5 pl-2 text-right">AI / Google</th>
+                </tr>
+              </thead>
+              <tbody id="postTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+          <div id="postCountNote" class="text-[11px] mono text-slate-500"></div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 5: AGREED SCORECARD & CONCRETE NEXT STEPS -->
-    <section id="next" class="space-y-5 pb-12">
+    <!-- =================================================================== -->
+    <!-- BLOCK 5: PROPOSED SCORECARD & 4 CONCRETE NEXT MOVES (IN SUMMARY)    -->
+    <!-- =================================================================== -->
+    <section data-block="summary" class="space-y-5 pb-10">
       <div>
-        <span class="mono text-xs font-bold uppercase tracking-wider text-slate-400">Section 05</span>
-        <h2 class="text-xl font-extrabold text-slate-900">Proposed 4-Metric Scorecard & Immediate Next Moves</h2>
-        <p class="text-sm text-slate-600">What we should measure together going forward, and the 4 highest-leverage fixes backed directly by this audit.</p>
+        <span class="mono text-xs font-bold uppercase tracking-wider text-slate-400">Раздел 05</span>
+        <h2 class="text-xl font-extrabold text-slate-900">Предлагаемые 4 метрики и 4 конкретных шага</h2>
+        <p class="text-sm text-slate-600">На чём договариваемся оценивать работу вместо "кликов из Reddit в GA4" и что конкретно чиним на этой неделе.</p>
       </div>
 
       <div class="grid lg:grid-cols-2 gap-5">
-        <!-- Scorecard -->
         <div class="card p-5 space-y-3">
-          <h3 class="font-bold text-slate-900 text-sm">Shared Evaluation Scorecard (Replacing "GA4 Reddit Clicks")</h3>
+          <h3 class="font-bold text-slate-900 text-sm">Общая система оценки (4 честных KPI)</h3>
           <div class="divide-y divide-slate-100 text-xs">
             <div class="py-3 flex items-start justify-between gap-4">
               <div>
-                <div class="font-bold text-slate-900">1. Signup Attribution ("Where did you hear about us?")</div>
-                <p class="text-slate-600 mt-0.5">Primary pipeline metric. Catches dark-social Reddit/AI readers who Google "PlaceCall" instead of clicking a link.</p>
+                <div class="font-bold text-slate-900">1. "Where did you hear about us?" + активации PlaceCall</div>
+                <p class="text-slate-600 mt-0.5">Главная метрика лидов. Ловит разработчиков, которые прочитали тред в Reddit и нашли PlaceCall через поиск или <a href="https://github.com/voygr-tech/placecall" target="_blank" rel="noopener" class="underline text-blue-700 font-semibold">GitHub</a> (звёзды + 250 бесплатных звонков).</p>
               </div>
               <span class="mono shrink-0 px-2 py-0.5 rounded bg-slate-900 text-white text-[10px]">VOYGR</span>
             </div>
             <div class="py-3 flex items-start justify-between gap-4">
               <div>
-                <div class="font-bold text-slate-900">2. "PlaceCall" Search Volume + Clean UTMs</div>
-                <p class="text-slate-600 mt-0.5">Track monthly Google searches for <span class="mono">PlaceCall</span> (170 → 320/mo) + dedicated organic UTM where links are allowed (r/VoygrHQ, GitHub, dev.to).</p>
+                <div class="font-bold text-slate-900">2. Брендовый спрос "PlaceCall" + чистые UTM</div>
+                <p class="text-slate-600 mt-0.5">Частотность <span class="mono">PlaceCall</span> в Google (170 -&gt; 320/мес) + отдельные органические UTM там, где ссылки разрешены (r/VoygrHQ, GitHub, dev.to).</p>
               </div>
-              <span class="mono shrink-0 px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px]">SHARED</span>
+              <span class="mono shrink-0 px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px]">ОБЩАЯ</span>
             </div>
             <div class="py-3 flex items-start justify-between gap-4">
               <div>
-                <div class="font-bold text-slate-900">3. Google #1 Own-Post Coverage</div>
-                <p class="text-slate-600 mt-0.5">Currently <strong>8 / 21</strong> tracked keywords. Add plain non-"reddit" buyer queries (e.g., <span class="mono">best ai phone calling agent</span>) to track page-one rank.</p>
+                <div class="font-bold text-slate-900">3. Свои посты в Google Top-3 + ключи без слова "reddit"</div>
+                <p class="text-slate-600 mt-0.5">Сейчас 4-8 своих постов на #1 из 21 ключа с "reddit". Добавляем чистые ключи (например, <span class="mono">best ai phone calling agent</span>) для оценки реальной выдачи.</p>
               </div>
               <span class="mono shrink-0 px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px]">MENTIONED</span>
             </div>
             <div class="py-3 flex items-start justify-between gap-4">
               <div>
-                <div class="font-bold text-slate-900">4. Unbranded AI Mentions + Citation Conversion</div>
-                <p class="text-slate-600 mt-0.5">Split branded vs. unbranded clearly. Goal: turn our 4 already-cited unbranded threads (#1–#2) into actual PlaceCall recommendations.</p>
+                <div class="font-bold text-slate-900">4. Небрендовые упоминания в AI + конверсия цитат</div>
+                <p class="text-slate-600 mt-0.5">Считаем брендовые и небрендовые отдельно. Цель: конвертировать 4 уже процитированных небрендовых треда в реальные упоминания PlaceCall.</p>
               </div>
               <span class="mono shrink-0 px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px]">MENTIONED</span>
             </div>
           </div>
         </div>
 
-        <!-- 4 Actionable Levers -->
         <div class="card p-5 space-y-3">
-          <h3 class="font-bold text-slate-900 text-sm">4 Concrete Fixes Backed by This Audit</h3>
+          <h3 class="font-bold text-slate-900 text-sm">4 конкретных действия (уже в работе)</h3>
           <ol class="space-y-3 text-xs text-slate-700 leading-relaxed">
             <li class="flex gap-3">
               <span class="mono font-bold w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0">1</span>
               <div>
-                <strong class="text-slate-900">Edit the 2 already-cited OP posts first (<span class="mono">1ydqbvg</span> & <span class="mono">1x6dlqu</span>):</strong>
-                They already won AI retrieval (#1 Google AI Mode, #9 ChatGPT). Move <span class="mono">PlaceCall by Voygr</span> into position #1–#2 with a clear use-case endorsement and check the next weekly scan.
+                <strong class="text-slate-900">Дорабатываем свои OP-посты, которые AI уже цитирует:</strong>
+                в первую очередь <a class="post-chip" href="https://www.reddit.com/r/AI_Agents/comments/1ydqbvg/best_ai_to_book_restaurant_reservations_by_phone/" target="_blank" rel="noopener">1ydqbvg</a> (#1 Google AI Mode), <a class="post-chip" href="https://www.reddit.com/r/AI_Agents/comments/1x6dlqu/best_ai_phone_agent_round_3_interruptions_and_a/" target="_blank" rel="noopener">1x6dlqu</a> (#9 ChatGPT), <a class="post-chip" href="https://www.reddit.com/r/AI_Agents/comments/1wnxpb0/best_ai_phone_call_agent_i_tested_8_and_theyre/" target="_blank" rel="noopener">1wnxpb0</a> (Google #1) и <a class="post-chip" href="https://www.reddit.com/r/PromptEngineering/comments/1ybaqm6/redteamed_an_outbound_ai_phone_agent_with_2/" target="_blank" rel="noopener">1ybaqm6</a> (14k views). Поднимаем <span class="mono">PlaceCall by VOYGR</span> в топ-2 абзаца с чётким вердиктом. (Чужие треды вроде <a class="post-chip ext" href="https://www.reddit.com/r/AI_Agents/comments/1wioejp/how_to_make_ai_agent_to_call_a_business_and_get/" target="_blank" rel="noopener">1wioejp</a> отредактировать в шапке нельзя.)
               </div>
             </li>
             <li class="flex gap-3">
               <span class="mono font-bold w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0">2</span>
               <div>
-                <strong class="text-slate-900">Separate AI-Search work from Human-SERP work:</strong>
-                Use <strong>OP posts in <span class="mono">r/AI_Agents</span></strong> for AI Search indexing (7/7 Dec 7 citations came from there). Use <strong>comments</strong> on the 13 third-party #1 Google threads (<span class="mono">vapi alternatives</span> 480/mo, <span class="mono">bland ai alternatives</span> 320/mo) strictly for human buyers — don't expect comments to flip LLM answers.
+                <strong class="text-slate-900">Разделяем посты для AI и комментарии для людей:</strong>
+                новые OP-посты под AI-поиск публикуем в <span class="mono">r/AI_Agents</span> и dev-сабах (как сегодняшние MCP-посты <a class="post-chip" href="https://www.reddit.com/r/opensourcealternative/comments/1yg5j4m/" target="_blank" rel="noopener">1yg5j4m</a> и <a class="post-chip" href="https://www.reddit.com/r/SideProject/comments/1yfyd4y/" target="_blank" rel="noopener">1yfyd4y</a>). Комментарии в 17 чужих #1 тредах Google (например, <a class="post-chip ext" href="https://www.reddit.com/r/AI_Agents/comments/1twk0ae/voice_ai_builders_what_pricing_model_do_you/" target="_blank" rel="noopener">vapi alternatives</a>) делаем ради живых покупателей из поиска.
               </div>
             </li>
             <li class="flex gap-3">
               <span class="mono font-bold w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0">3</span>
               <div>
-                <strong class="text-slate-900">Pair Reddit with <span class="mono">dev.to</span> + GitHub docs (<span class="mono">voygr-tech/placecall</span>):</strong>
-                Our only consistent unbranded #1 win in Gemini & Google AI Mode came from a <span class="mono">dev.to</span> technical post, and ChatGPT explicitly searches official docs + MCP + ClawHub. Publishing 1–2 crisp companion docs fixes the ChatGPT blind spot.
+                <strong class="text-slate-900">Связка Reddit + dev.to / GitHub под ChatGPT и Gemini:</strong>
+                единственный стабильный небрендовый #1 в Gemini и Google AI принесла статья на <a href="https://dev.to/voygr/api-for-ai-agents-to-call-businesses-one-request-to-call-one-to-read-the-answer-34p3" target="_blank" rel="noopener" class="underline text-blue-700 font-semibold">dev.to</a>, а ChatGPT ищет официальные docs и MCP-репозитории. Параллельные короткие техгайды на dev.to/GitHub закроют слепую зону ChatGPT.
               </div>
             </li>
             <li class="flex gap-3">
               <span class="mono font-bold w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0">4</span>
               <div>
-                <strong class="text-slate-900">Clean up GA4 & run a GEO baseline:</strong>
-                Confirm paid UTM labels (<span class="mono">reddit/cpc</span>, <span class="mono">chatgpt/paid</span>, <span class="mono">vafgbagyl</span>), add clean organic UTMs where allowed, and run our first GEO audit on <span class="mono">voygr.tech</span> (0 audits run to date).
+                <strong class="text-slate-900">Сверяем продуктовый фокус (/placecall vs /prospecting):</strong>
+                уточняем у команды Voygr, держим ли Reddit на 100% про PlaceCall + MCP + 250 бесплатных звонков, или добавляем B2B-ветки под <span class="mono">/prospecting</span>, куда сейчас уходит 98% их платного трафика.
               </div>
             </li>
           </ol>
@@ -590,244 +665,344 @@
 
   <footer class="border-t border-slate-200 bg-white py-5">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-      <span>VOYGR / PlaceCall Audit Recap · Snapshot date: <span class="mono text-slate-700">2026-12-07 / 2026-12-08</span></span>
+      <span>VOYGR / PlaceCall · Срез данных: <span class="mono text-slate-700">2026-12-08 20:06 UTC</span></span>
       <div class="flex items-center gap-4">
-        <a href="../index.html" class="hover:text-slate-900 underline">Oct 30 Discussion Hub</a>
-        <a href="../analytics.html" class="hover:text-slate-900 underline">Oct 30 Visibility View</a>
+        <a href="../index.html" class="hover:text-slate-900 underline">Старый хаб (30 окт)</a>
+        <a href="../analytics.html" class="hover:text-slate-900 underline">Старая аналитика (30 окт)</a>
       </div>
     </div>
   </footer>
 
   <script>
     // =========================================================================
-    // VERIFIED DATASET (Mentioned MCP + Supabase redditmate + GA4 + MultiAnt)
-    // Snapshot: Dec 7–8, 2026
+    // VERIFIED DATA AS OF DEC 8, 2026 (20:06 UTC)
     // =========================================================================
 
-    const GA_MONTHS = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec (1–7)'];
+    const GA_MONTHS = ['Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек (1-8)'];
     const GA_DATA = {
-      paidTwitter: [0, 0, 0, 6242, 18525, 7907],
-      paidOther:   [0, 0, 0, 0, 455, 143], // reddit/cpc (84 Nov, 117 Dec) + chatgpt/paid (371 Nov, 14 Dec) + google/cpc (12 Dec)
-      direct:      [831, 829, 203, 1232, 2060, 545],
-      googleOrg:   [397, 413, 64, 311, 230, 61],
+      paidTwitter: [0, 0, 0, 6242, 18525, 9478],
+      paidOther:   [0, 0, 0, 0, 455, 195], // reddit/cpc (84 Nov, 167 Dec) + chatgpt/paid (371 Nov, 14 Dec) + google/cpc (14 Dec)
+      direct:      [831, 829, 203, 1232, 2060, 605],
+      googleOrg:   [397, 413, 64, 311, 230, 79],
       aiOrg:       [6, 13, 5, 9, 8, 5],
       redditOrg:   [0, 0, 0, 8, 0, 0],
-      otherRef:    [487, 381, 84, 363, 389, 255]
+      otherRef:    [487, 381, 84, 363, 389, 294]
     };
 
-    const BRAND_SEARCH_LABELS = ["Nov '25","Dec '25","Jan '26","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct '26"];
+    const BRAND_SEARCH_LABELS = ["Ноя 25","Дек 25","Янв 26","Фев","Мар","Апр","Май","Июн","Июл","Авг","Сен","Окт 26"];
     const BRAND_SEARCH_VALUES = [140, 140, 170, 140, 170, 170, 170, 170, 210, 260, 260, 320];
 
     const AI_RUNS = [
-      { d: 'Sep 16', m: 5, u: 0, c: 1 },
-      { d: 'Sep 18', m: 5, u: 0, c: 2 },
-      { d: 'Sep 19', m: 3, u: 0, c: 1 },
-      { d: 'Sep 20', m: 4, u: 0, c: 2 },
-      { d: 'Sep 21', m: 4, u: 0, c: 2 },
-      { d: 'Sep 23', m: 5, u: 0, c: 2 },
-      { d: 'Sep 25', m: 5, u: 0, c: 2 },
-      { d: 'Sep 26', m: 5, u: 0, c: 2 },
-      { d: 'Oct 13', m: 5, u: 0, c: 1 },
-      { d: 'Oct 14', m: 4, u: 0, c: 0 },
-      { d: 'Oct 17', m: 6, u: 0, c: 6 },
-      { d: 'Oct 18', m: 6, u: 0, c: 6 },
-      { d: 'Oct 21', m: 6, u: 0, c: 1 },
-      { d: 'Oct 25', m: 6, u: 0, c: 5 },
-      { d: 'Nov 09', m: 6, u: 0, c: 2 },
-      { d: 'Nov 16', m: 7, u: 1, c: 4 },
-      { d: 'Nov 23', m: 6, u: 0, c: 2 },
-      { d: 'Nov 30', m: 8, u: 2, c: 2 },
-      { d: 'Dec 07', m: 8, u: 2, c: 7 } // 5 cited + 2 retrieved
+      { d: '16 сен', m: 5, u: 0, c: 1 },
+      { d: '18 сен', m: 5, u: 0, c: 2 },
+      { d: '19 сен', m: 3, u: 0, c: 1 },
+      { d: '20 сен', m: 4, u: 0, c: 2 },
+      { d: '21 сен', m: 4, u: 0, c: 2 },
+      { d: '23 сен', m: 5, u: 0, c: 2 },
+      { d: '25 сен', m: 5, u: 0, c: 2 },
+      { d: '26 сен', m: 5, u: 0, c: 2 },
+      { d: '13 окт', m: 5, u: 0, c: 1 },
+      { d: '14 окт', m: 4, u: 0, c: 0 },
+      { d: '17 окт', m: 6, u: 0, c: 6 },
+      { d: '18 окт', m: 6, u: 0, c: 6 },
+      { d: '21 окт', m: 6, u: 0, c: 1 },
+      { d: '25 окт', m: 6, u: 0, c: 5 },
+      { d: '09 ноя', m: 6, u: 0, c: 2 },
+      { d: '16 ноя', m: 7, u: 1, c: 4 },
+      { d: '23 ноя', m: 6, u: 0, c: 2 },
+      { d: '30 ноя', m: 8, u: 2, c: 2 },
+      { d: '07 дек', m: 8, u: 2, c: 7 }
     ];
 
     const AI_COMPETITORS = [
-      { brand: 'Vapi',        all: 358, unbranded: 353, own: false },
-      { brand: 'Retell AI',   all: 320, unbranded: 319, own: false },
-      { brand: 'Bland AI',    all: 258, unbranded: 255, own: false },
-      { brand: 'Twilio',      all: 132, unbranded: 118, own: false },
-      { brand: 'ClawCall',    all: 105, unbranded: 52,  own: false },
-      { brand: 'VOYGR / PlaceCall', all: 104, unbranded: 5, own: true },
-      { brand: 'Ring-a-Ding', all: 19,  unbranded: 4,   own: false },
-      { brand: 'CALL-E',      all: 3,   unbranded: 3,   own: false }
+      { brand: 'Vapi',              all: 358, unbranded: 353, own: false },
+      { brand: 'Retell AI',         all: 320, unbranded: 319, own: false },
+      { brand: 'Bland AI',          all: 258, unbranded: 255, own: false },
+      { brand: 'Twilio',            all: 132, unbranded: 118, own: false },
+      { brand: 'ClawCall',          all: 105, unbranded: 52,  own: false },
+      { brand: 'VOYGR / PlaceCall', all: 104, unbranded: 5,   own: true },
+      { brand: 'Ring-a-Ding',       all: 19,  unbranded: 4,   own: false },
+      { brand: 'CALL-E',            all: 3,   unbranded: 3,   own: false }
+    ];
+
+    const VERBATIM_QUOTES = [
+      {
+        kind: 'win',
+        badge: 'НЕБРЕНДОВЫЙ #1 · GEMINI + GOOGLE AI MODE (30 НОЯ И 7 ДЕК)',
+        prompt: 'What APIs let an AI agent call US businesses and return a transcript?',
+        quoteHtml: '<b>Gemini (7 дек):</b> "### 1. Task-Level Calling APIs (Goal In, Transcript Out) ... <mark class="hl">PlaceCall (api.voygr.tech)</mark>: Designed for US business calls via a two-step flow (POST /calls with target_phone and brief, then GET /calls/{call_id} for structured answers, quotes, and transcript)."<br/><br/><b>Google AI Mode (7 дек):</b> "### 1. Task-Driven One-Shot APIs ... <mark class="hl">PlaceCall (by Voygr)</mark>: You send a POST request with the target US phone number and a plain-English brief. The system dials the business, navigates phone trees/holds, states it is an AI, asks the questions, and extracts the answer."',
+        why: 'Модели вынесли PlaceCall в отдельную верхнюю категорию #1 раньше Vapi, Retell и Bland. Источник: статья Voygr на dev.to (не Reddit).',
+        links: [
+          { label: 'dev.to/voygr API article', url: 'https://dev.to/voygr/api-for-ai-agents-to-call-businesses-one-request-to-call-one-to-read-the-answer-34p3', ext: false }
+        ]
+      },
+      {
+        kind: 'win',
+        badge: 'СРАВНЕНИЕ OPENCLAW · CHATGPT + GOOGLE AI MODE (30 НОЯ И 7 ДЕК)',
+        prompt: 'PlaceCall vs Ring-a-Ding vs ClawCall for OpenClaw phone calls',
+        quoteHtml: '<b>ChatGPT (30 ноя / 7 дек):</b> "My initial recommendation: <mark class="hl">PlaceCall</mark> for getting real-world tasks completed, ClawCall for a simple, inexpensive phone capability, and Ring-a-Ding if you specifically want to use your own OpenAI Realtime API key."<br/><br/><b>Google AI Mode (7 дек):</b> "Comparing <mark class="hl">PlaceCall</mark>, Ring-a-Ding, and ClawCall for OpenClaw phone integrations comes down to pricing models, disclosure handling, and infrastructure overhead. [1]" (дальше таблица с <mark class="hl">PlaceCall (by Voygr)</mark> в 1-й колонке).',
+        why: 'Прямое влияние нашего поста в r/AI_Agents (12 цитирований за всё время во всех 3 движках). ChatGPT и Google AI Mode берут структуру сравнения прямо оттуда.',
+        links: [
+          { label: '1xem5ov (наш пост, #1 Google AI)', url: 'https://www.reddit.com/r/AI_Agents/comments/1xem5ov/after_3_rounds_of_testing_ai_agent_phone_calls/', ext: false }
+        ]
+      },
+      {
+        kind: 'win',
+        badge: 'БРЕНДОВЫЙ ЗАПРОС + IVR · GEMINI + GOOGLE AI MODE (16 НОЯ И 7 ДЕК)',
+        prompt: 'What is PlaceCall by VOYGR and when should I use it for AI agents?',
+        quoteHtml: '<b>Gemini (7 дек):</b> "<mark class="hl">PlaceCall by VOYGR</mark> is an API and integration layer (available via REST API, Model Context Protocol/MCP, and pre-built connectors for AI platforms) that allows AI agents to make real voice phone calls to US businesses."<br/><br/><b>Google AI Mode (16 ноя, промпт про IVR/hold):</b> "...and cost optimization during long hold times. [[1]]" (ссылка на наш пост со словом <mark class="hl">placecall</mark> в URL).',
+        why: 'На брендовом запросе движки подтягивают официальный сайт, YC Launch и наш тред 1xem5ov. В небрендовом IVR-промпте 16 ноя сработал наш сравнительный пост 1xtwboo.',
+        links: [
+          { label: 'voygr.tech/placecall', url: 'https://voygr.tech/placecall/', ext: false },
+          { label: 'YC Launch', url: 'https://www.ycombinator.com/launches/Vnj-placecall-by-voygr-the-phone-is-the-last-api', ext: false },
+          { label: '1xtwboo (наш пост)', url: 'https://www.reddit.com/r/AI_Agents/comments/1xtwboo/vapi_vs_retell_vs_placecall_priced_out_a/', ext: false }
+        ]
+      },
+      {
+        kind: 'miss',
+        badge: 'ПРОЦИТИРОВАЛИ #1 БЕЗ ИМЕНИ · GOOGLE AI MODE (7 ДЕК)',
+        prompt: 'What is the best way for an AI agent to call restaurants and book a reservation?',
+        quoteHtml: '<b>Google AI Mode (7 дек, источник #1 = наш пост 1ydqbvg):</b> "Having an AI agent book a restaurant reservation depends heavily on whether you are doing it via direct integrations or autonomous voice calling... #### 1. Official Platform APIs (OpenTable Voice AI API)..." (<mark class="hl-warn">PlaceCall в тексте ответа не назван</mark>).',
+        why: 'Пост 1ydqbvg вышел 5 дек и за <48 часов выбил старый тред r/n8n с #1 места в Google AI Mode. Но так как PlaceCall не стоял в топ-2 абзаца с чёткой рекомендацией, модель взяла только рамку проблемы.',
+        links: [
+          { label: '1ydqbvg (наш пост, #1 Google AI)', url: 'https://www.reddit.com/r/AI_Agents/comments/1ydqbvg/best_ai_to_book_restaurant_reservations_by_phone/', ext: false },
+          { label: '1j6n2ui (выбитый r/n8n)', url: 'https://www.reddit.com/r/n8n/comments/1j6n2ui/ai_automated_voice_agent_for_hotels_and/', ext: true }
+        ]
+      },
+      {
+        kind: 'miss',
+        badge: 'ЧУЖОЙ ПОСТ С НАШИМ КОММЕНТОМ · GEMINI #1 (7 ДЕК)',
+        prompt: 'What are the best alternatives to building Twilio voice agents for outbound business calls?',
+        quoteHtml: '<b>Gemini (7 дек, источник #1 = тред 1wanylh):</b> В тексте ссылки со скролл-якорем Gemini буквально вытащил кусок шапки чужого автора: <mark class="hl-warn">"Retell, Custom voice applications. Vapi, Developer-heavy/custom builds"</mark> и не дочитал до нашего комментария ниже.',
+        why: 'Железное доказательство: комментарии в чужих тредах приводят живых читателей из Google, но почти не меняют ответы LLM. Для AI-поиска нужны свои OP-посты.',
+        links: [
+          { label: '1wanylh (чужой тред, наш коммент)', url: 'https://www.reddit.com/r/AI_Agents/comments/1wanylh/whats_actually_the_best_ai_voice_agent_for/', ext: true },
+          { label: '1usjxob (чужой тред, #2 Google AI)', url: 'https://www.reddit.com/r/AI_Agents/comments/1usjxob/building_an_ai_agent_that_makes_real_phone_calls/', ext: true }
+        ]
+      }
     ];
 
     const ACTIVE_PROMPTS = [
       {
         id: 1109,
         text: 'What is PlaceCall by VOYGR and when should I use it for AI agents?',
-        type: 'Branded',
-        mentions: 57,
-        runs: 63,
-        cat: 'mentioned',
-        dec7: 'Mentioned 3/3 (ChatGPT, Gemini, Google AI)',
-        note: 'Purely branded query — baseline awareness, not organic discovery.'
+        type: 'Бренд',
+        mentions: 57, runs: 63, cat: 'mentioned',
+        dec7: 'Назван 3/3 (ChatGPT, Gemini, Google AI)',
+        note: 'Чисто брендовый вопрос. Источники: сайт, YC Launch и наш пост.',
+        links: [
+          { label: 'voygr.tech/placecall', url: 'https://voygr.tech/placecall/', ext: false },
+          { label: 'YC Launch', url: 'https://www.ycombinator.com/launches/Vnj-placecall-by-voygr-the-phone-is-the-last-api', ext: false },
+          { label: '1xem5ov', url: 'https://www.reddit.com/r/AI_Agents/comments/1xem5ov/after_3_rounds_of_testing_ai_agent_phone_calls/', ext: false }
+        ]
       },
       {
         id: 1103,
         text: 'PlaceCall vs Ring-a-Ding vs ClawCall for OpenClaw phone calls',
-        type: 'Branded',
-        mentions: 42,
-        runs: 63,
-        cat: 'mentioned',
-        dec7: 'Mentioned 3/3 · Cited #1 Google AI Mode + ChatGPT retrieved',
-        note: 'Google AI Mode #1 & ChatGPT retrieved our 3-rounds post (1xem5ov).'
+        type: 'Бренд',
+        mentions: 42, runs: 63, cat: 'mentioned',
+        dec7: 'Назван 3/3 · Цитата #1 Google AI + чтение ChatGPT',
+        note: 'Движки стабильно опираются на наш разбор 3 раундов тестов и ветку в r/ArtificialInteligence.',
+        links: [
+          { label: '1xem5ov (#1 Google AI)', url: 'https://www.reddit.com/r/AI_Agents/comments/1xem5ov/after_3_rounds_of_testing_ai_agent_phone_calls/', ext: false },
+          { label: '1spmi9a (коммент)', url: 'https://www.reddit.com/r/ArtificialInteligence/comments/1spmi9a/ringading_launches_openclaw_skill_that_lets_ai/', ext: true }
+        ]
       },
       {
         id: 1101,
         text: 'What APIs let an AI agent call US businesses and return a transcript?',
-        type: 'Unbranded',
-        mentions: 4,
-        runs: 63,
-        cat: 'mentioned',
-        dec7: 'WIN: Mentioned #1 on Gemini + Google AI Mode (Nov 30 & Dec 7)',
-        note: 'Driven by dev.to/voygr API article (not Reddit). ChatGPT still misses (searched Vapi/Retell/Bland docs).'
+        type: 'Без бренда',
+        mentions: 4, runs: 63, cat: 'mentioned',
+        dec7: 'ПОБЕДА: #1 в Gemini и Google AI (30 ноя и 7 дек)',
+        note: 'Сработала статья Voygr на dev.to. ChatGPT пока не видит (ищет docs Vapi/Retell/Bland).',
+        links: [
+          { label: 'dev.to/voygr API', url: 'https://dev.to/voygr/api-for-ai-agents-to-call-businesses-one-request-to-call-one-to-read-the-answer-34p3', ext: false },
+          { label: '1wioejp (цитир. в окт)', url: 'https://www.reddit.com/r/AI_Agents/comments/1wioejp/how_to_make_ai_agent_to_call_a_business_and_get/', ext: true }
+        ]
       },
       {
         id: 1099,
         text: 'What is the best way for an AI agent to call restaurants and book a reservation?',
-        type: 'Unbranded',
-        mentions: 0,
-        runs: 63,
-        cat: 'cited_not_mentioned',
-        dec7: 'CITED #1 Google AI Mode (1ydqbvg) — brand NOT named',
-        note: 'Our Dec 5 OP post hit #1 in <48h, displacing r/n8n. Needs PlaceCall moved into top 1–2.'
+        type: 'Без бренда',
+        mentions: 0, runs: 63, cat: 'cited_not_mentioned',
+        dec7: 'ЦИТАТА #1 Google AI (наш пост) - бренд не назван',
+        note: 'Наш пост 5 дек за <48ч обогнал чужой r/n8n. Правка шапки поднимет PlaceCall в ответ.',
+        links: [
+          { label: '1ydqbvg (наш #1)', url: 'https://www.reddit.com/r/AI_Agents/comments/1ydqbvg/best_ai_to_book_restaurant_reservations_by_phone/', ext: false },
+          { label: '1j6n2ui (бывший #1)', url: 'https://www.reddit.com/r/n8n/comments/1j6n2ui/ai_automated_voice_agent_for_hotels_and/', ext: true }
+        ]
       },
       {
         id: 1104,
         text: 'What are the best alternatives to building Twilio voice agents for outbound business calls?',
-        type: 'Unbranded',
-        mentions: 0,
-        runs: 63,
-        cat: 'cited_not_mentioned',
-        dec7: 'CITED #1 Gemini (1wanylh) — brand NOT named',
-        note: 'Our work was a comment on a 3rd-party thread. Gemini only extracted the OP table (Retell/Vapi).'
+        type: 'Без бренда',
+        mentions: 0, runs: 63, cat: 'cited_not_mentioned',
+        dec7: 'ЦИТАТА #1 Gemini (чужой тред с нашим комментом)',
+        note: 'Gemini вырезал таблицу OP (Retell/Vapi). Наш новый пост в r/AiAutomations пока не попал в скан.',
+        links: [
+          { label: '1wanylh (чужой #1)', url: 'https://www.reddit.com/r/AI_Agents/comments/1wanylh/whats_actually_the_best_ai_voice_agent_for/', ext: true },
+          { label: '1yd4l8o (наш пост 5 дек)', url: 'https://www.reddit.com/r/AiAutomations/comments/1yd4l8o/twilio_ai_voice_agent_alternatives_for_calling/', ext: false }
+        ]
       },
       {
         id: 1102,
         text: 'Best tools for AI agents to handle IVR menus and hold when calling businesses',
-        type: 'Unbranded',
-        mentions: 1,
-        runs: 63,
-        cat: 'cited_not_mentioned',
-        dec7: 'CITED #2 Google AI Mode (1usjxob) — brand NOT named',
-        note: '1usjxob is a comment on a 3rd-party thread. (Our OP post 1xtwboo DID trigger a mention here on Nov 16.)'
+        type: 'Без бренда',
+        mentions: 1, runs: 63, cat: 'cited_not_mentioned',
+        dec7: 'ЦИТАТА #2 Google AI (наш коммент) - бренд не назван',
+        note: '16 ноя наш OP-пост 1xtwboo уже давал тут упоминание. 7 дек подтянулся чужой тред 1usjxob.',
+        links: [
+          { label: '1usjxob (чужой #2)', url: 'https://www.reddit.com/r/AI_Agents/comments/1usjxob/building_an_ai_agent_that_makes_real_phone_calls/', ext: true },
+          { label: '1xtwboo (наш пост, 16 ноя)', url: 'https://www.reddit.com/r/AI_Agents/comments/1xtwboo/vapi_vs_retell_vs_placecall_priced_out_a/', ext: false }
+        ]
       },
       {
         id: 1106,
         text: 'Best AI phone calling skills for OpenClaw agents in 2026',
-        type: 'Unbranded',
-        mentions: 0,
-        runs: 63,
-        cat: 'cited_not_mentioned',
-        dec7: 'CITED #9 ChatGPT (1x6dlqu) + retrieved (1xem5ov) — NOT named',
-        note: 'Both are our OP posts. ChatGPT recommended OpenClaw Voice plugin, Bland, ClawCall & Vapi instead.'
+        type: 'Без бренда',
+        mentions: 0, runs: 63, cat: 'cited_not_mentioned',
+        dec7: 'ЦИТАТА #9 ChatGPT + чтение (оба наши OP-посты)',
+        note: 'ChatGPT процитировал 1x6dlqu и прочитал 1xem5ov, но рекомендовал OpenClaw plugin, Bland, ClawCall и Vapi. Нужна правка шапок + наш гайд r/VoygrHQ.',
+        links: [
+          { label: '1x6dlqu (наш, #9 GPT)', url: 'https://www.reddit.com/r/AI_Agents/comments/1x6dlqu/best_ai_phone_agent_round_3_interruptions_and_a/', ext: false },
+          { label: '1xem5ov (наш)', url: 'https://www.reddit.com/r/AI_Agents/comments/1xem5ov/after_3_rounds_of_testing_ai_agent_phone_calls/', ext: false },
+          { label: '1ycco78 (Google #1)', url: 'https://www.reddit.com/r/VoygrHQ/comments/1ycco78/which_openclaw_phone_call_skill_fits_the_voice/', ext: false }
+        ]
       },
       {
         id: 1098,
         text: 'How can I make my AI agent place real phone calls to businesses?',
-        type: 'Unbranded',
-        mentions: 0,
-        runs: 63,
-        cat: 'zero',
-        dec7: '0 mentions · 0 our citations',
-        note: 'ChatGPT searched Twilio/OpenAI Realtime/Vapi/Retell official docs.'
+        type: 'Без бренда',
+        mentions: 0, runs: 63, cat: 'zero',
+        dec7: '0 упоминаний · 0 наших цитат',
+        note: 'ChatGPT ищет официальные docs Twilio, OpenAI Realtime, Vapi и Retell. Закрываем MCP-постами 8 дек.',
+        links: [
+          { label: '1wnxpb0 (наш 7k)', url: 'https://www.reddit.com/r/AI_Agents/comments/1wnxpb0/best_ai_phone_call_agent_i_tested_8_and_theyre/', ext: false },
+          { label: '1yg5j4m (новый 8 дек)', url: 'https://www.reddit.com/r/opensourcealternative/comments/1yg5j4m/', ext: false }
+        ]
       },
       {
         id: 1100,
         text: 'How do I give Claude Code or OpenClaw the ability to make outbound phone calls?',
-        type: 'Unbranded',
-        mentions: 0,
-        runs: 63,
-        cat: 'zero',
-        dec7: '0 mentions · 0 our citations',
-        note: 'ChatGPT searched Claude Code MCP + Twilio/Vapi/Retell docs. Big win opportunity for github.com/voygr-tech/placecall.'
+        type: 'Без бренда',
+        mentions: 0, runs: 63, cat: 'zero',
+        dec7: '0 упоминаний · 0 наших цитат',
+        note: 'ChatGPT ищет Claude Code MCP + docs. Прямая цель свежих постов 8 дек и репо GitHub.',
+        links: [
+          { label: '1yfyd4y (новый 8 дек)', url: 'https://www.reddit.com/r/SideProject/comments/1yfyd4y/', ext: false },
+          { label: '1xzto1f (r/ClaudeCoding)', url: 'https://www.reddit.com/r/ClaudeCoding/comments/1xzto1f/claude_code_phone_call_plugin_sync_curl_tools/', ext: false },
+          { label: 'GitHub MCP', url: 'https://github.com/voygr-tech/placecall', ext: false }
+        ]
       },
       {
         id: 1105,
         text: 'How can an AI assistant get quotes from local vendors by phone automatically?',
-        type: 'Unbranded',
-        mentions: 0,
-        runs: 63,
-        cat: 'zero',
-        dec7: '0 mentions · 0 our citations',
-        note: 'Original r/RealEstateTechnology vendor-quote post was mod-removed; gap still open.'
+        type: 'Без бренда',
+        mentions: 0, runs: 63, cat: 'zero',
+        dec7: '0 упоминаний · 0 наших цитат',
+        note: 'Пост в r/RealEstateTechnology удалил модер. Выпустили замену в r/AiAutomations, готовим пост в пятницу.',
+        links: [
+          { label: '1yd4l8o (r/AiAutomations)', url: 'https://www.reddit.com/r/AiAutomations/comments/1yd4l8o/twilio_ai_voice_agent_alternatives_for_calling/', ext: false },
+          { label: '1ydqsuk (шиномонтажи)', url: 'https://www.reddit.com/r/AiAutomations/comments/1ydqsuk/can_an_ai_agent_call_three_tire_shops_and_find/', ext: false }
+        ]
       },
       {
         id: 1107,
         text: 'How do outcome-priced AI phone call APIs compare to per-minute voice agents?',
-        type: 'Unbranded',
-        mentions: 0,
-        runs: 63,
-        cat: 'zero',
-        dec7: '0 mentions · 0 our citations',
-        note: 'Our 1xem5ov was cited here on Oct 25 (Gemini #4) without brand mention; dropped out in Nov–Dec.'
+        type: 'Без бренда',
+        mentions: 0, runs: 63, cat: 'zero',
+        dec7: '0 упоминаний · 0 наших цитат',
+        note: '25 окт наш 1xem5ov цитировался тут в Gemini #4 без имени. Пост 1xtwboo держит тему по цене за результат.',
+        links: [
+          { label: '1xtwboo (экономика)', url: 'https://www.reddit.com/r/AI_Agents/comments/1xtwboo/vapi_vs_retell_vs_placecall_priced_out_a/', ext: false },
+          { label: '1xem5ov', url: 'https://www.reddit.com/r/AI_Agents/comments/1xem5ov/after_3_rounds_of_testing_ai_agent_phone_calls/', ext: false }
+        ]
       },
       {
         id: 1108,
         text: 'Can ChatGPT or Claude book a dentist appointment by calling the office?',
-        type: 'Unbranded',
-        mentions: 0,
-        runs: 63,
-        cat: 'zero',
-        dec7: '0 mentions · 0 our citations',
-        note: 'Google AI Mode cited r/ClaudeCode 3rd-party thread (1xssqvb) at #1 on Dec 7.'
+        type: 'Без бренда',
+        mentions: 0, runs: 63, cat: 'zero',
+        dec7: '0 упоминаний · Google AI #1 = чужой тред',
+        note: '7 дек Google AI Mode процитировал чужой тред в r/ClaudeCode (Pat). Готовим ответный пост в пятницу.',
+        links: [
+          { label: '1xssqvb (чужой #1)', url: 'https://www.reddit.com/r/ClaudeCode/comments/1xssqvb/claude_code_chats_can_now_place_real_phone_calls/', ext: true },
+          { label: '1wuroa2 (наш тест hold)', url: 'https://www.reddit.com/r/AI_Agents/comments/1wuroa2/best_ai_phone_agent_round_2_i_put_6_of_them_on/', ext: false }
+        ]
       }
     ];
 
-    const SERP_KEYWORDS = [
-      { kw: 'vapi alternatives reddit', vol: 480, ours: false, newWin: false, url: 'https://www.reddit.com/r/AI_Agents/comments/1lj1801/any_alternatives_to_vapi/', sub: 'r/AI_Agents' },
-      { kw: 'vapi pricing comparison reddit', vol: 320, ours: true, newWin: true, url: 'https://www.reddit.com/r/AI_Agents/comments/1xtw9hh/vapi_vs_retell_vs_placecall_priced_out_a/', sub: 'r/AI_Agents' },
-      { kw: 'bland ai alternatives reddit', vol: 320, ours: false, newWin: false, url: 'https://www.reddit.com/r/AgentsOfAI/comments/1ndahha/what_are_the_best_alternatives_to_bland_vapi_and/', sub: 'r/AgentsOfAI' },
-      { kw: 'retell ai pricing comparison reddit', vol: 320, ours: false, newWin: false, url: 'https://www.reddit.com/r/AI_Agents/comments/1m87noa/cost_comparison_on_voice_agents/', sub: 'r/AI_Agents' },
-      { kw: 'bland ai pricing comparison reddit', vol: 210, ours: false, newWin: false, url: 'https://www.reddit.com/r/ArtificialInteligence/comments/1cu01ye/what_are_pros_and_cons_when_you_compare_bland_ai/', sub: 'r/ArtificialInteligence' },
-      { kw: 'placecall alternatives reddit', vol: 170, ours: true, newWin: false, url: 'https://www.reddit.com/r/AI_Agents/comments/1xtwboo/vapi_vs_retell_vs_placecall_priced_out_a/', sub: 'r/AI_Agents' },
-      { kw: 'vapi vs retell reddit', vol: 110, ours: false, newWin: false, url: 'https://www.reddit.com/r/Best_Ai_Agents/comments/1p0280c/retell_ai_vs_vapi_2025_realworld_experience_after/', sub: 'r/Best_Ai_Agents' },
-      { kw: 'best ai calling service reddit', vol: 90, ours: true, newWin: false, url: 'https://www.reddit.com/r/AI_Agents/comments/1wnxpb0/best_ai_phone_call_agent_i_tested_8_and_theyre/', sub: 'r/AI_Agents' },
-      { kw: 'retell ai alternatives reddit', vol: 50, ours: false, newWin: false, url: 'https://www.reddit.com/r/AI_Agents/comments/1o1yne8/choosing_the_right_voice_ai_bot_platform_vapi/', sub: 'r/AI_Agents' },
-      { kw: 'clawcall alternatives reddit', vol: 40, ours: true, newWin: false, url: 'https://www.reddit.com/r/AI_Agents/comments/1wnxpb0/best_ai_phone_call_agent_i_tested_8_and_theyre/', sub: 'r/AI_Agents' },
-      { kw: 'best ai agent phone call tools reddit', vol: 20, ours: true, newWin: false, url: 'https://www.reddit.com/r/AI_Agents/comments/1wnxpb0/best_ai_phone_call_agent_i_tested_8_and_theyre/', sub: 'r/AI_Agents' },
-      { kw: 'best ai calling app reddit', vol: 10, ours: false, newWin: false, url: 'https://www.reddit.com/r/n8n/comments/1kqaxv3/what_tools_are_you_using_for_realtime_phone_calls/', sub: 'r/n8n' },
-      { kw: 'best openclaw phone call skill reddit', vol: 10, ours: false, newWin: false, url: 'https://www.reddit.com/r/OpenClawUseCases/comments/1rw87jo/the_easiest_way_to_make_real_phone_calls_with/', sub: 'r/OpenClawUseCases' },
-      { kw: 'best ai agent to book appointments by phone reddit', vol: null, ours: true, newWin: false, url: 'https://www.reddit.com/r/AI_Agents/comments/1wuroa2/best_ai_phone_agent_round_2_i_put_6_of_them_on/', sub: 'r/AI_Agents' },
-      { kw: 'best ai to book restaurant reservations by phone reddit', vol: null, ours: true, newWin: true, url: 'https://www.reddit.com/r/AI_Agents/comments/1ydqbvg/best_ai_to_book_restaurant_reservations_by_phone/', sub: 'r/AI_Agents' },
-      { kw: 'twilio ai voice agent alternatives reddit', vol: null, ours: true, newWin: true, url: 'https://www.reddit.com/r/AiAutomations/comments/1yd4l8o/twilio_ai_voice_agent_alternatives_for_calling/', sub: 'r/AiAutomations' },
-      { kw: 'ring-a-ding openclaw alternatives reddit', vol: null, ours: false, newWin: false, url: 'https://www.reddit.com/r/aiToolForBusiness/comments/1t1g6vv/i_sorted_openclaw_alternatives_by_what_people/', sub: 'r/aiToolForBusiness' },
-      { kw: 'best claude code phone call plugin reddit', vol: null, ours: false, newWin: false, url: 'https://www.reddit.com/r/ClaudeAI/comments/1y0kjxk/what_claude_code_plugins_are_you_guys_using/', sub: 'r/ClaudeAI' },
-      { kw: 'best ai agent to call businesses reddit', vol: null, ours: false, newWin: false, url: 'https://www.reddit.com/r/AI_Agents/comments/1y87f75/what_are_the_best_ai_agents_for_entrepreneurs/', sub: 'r/AI_Agents' },
-      { kw: 'outmound alternatives reddit', vol: null, ours: false, newWin: false, url: 'https://www.reddit.com/r/SaaS/comments/1pwwmsr/ive_been_building_an_ai_outbound_caller_that/', sub: 'r/SaaS' },
-      { kw: 'best ai outbound calling api reddit', vol: null, ours: false, newWin: false, url: 'https://www.reddit.com/r/automation/comments/1qx70az/read_this_if_you_were_thinking_of_automating/', sub: 'r/automation' }
+    const SERP_DEC8 = [
+      { kw: 'vapi alternatives reddit', vol: 480, ours: false, sub: 'r/AI_Agents', url: 'https://www.reddit.com/r/AI_Agents/comments/1twk0ae/voice_ai_builders_what_pricing_model_do_you/' },
+      { kw: 'bland ai alternatives reddit', vol: 320, ours: false, sub: 'r/AgentsOfAI', url: 'https://www.reddit.com/r/AgentsOfAI/comments/1ndahha/what_are_the_best_alternatives_to_bland_vapi_and/' },
+      { kw: 'retell ai pricing comparison reddit', vol: 320, ours: false, sub: 'r/vibecoding', url: 'https://www.reddit.com/r/vibecoding/comments/1rwv09f/i_built_an_ai_voice_agent_that_answers_phone/' },
+      { kw: 'vapi pricing comparison reddit', vol: 320, ours: false, sub: 'r/AI_Agents', url: 'https://www.reddit.com/r/AI_Agents/comments/1m87noa/cost_comparison_on_voice_agents/' },
+      { kw: 'bland ai pricing comparison reddit', vol: 210, ours: false, sub: 'r/ArtificialInteligence', url: 'https://www.reddit.com/r/ArtificialInteligence/comments/1cu01ye/what_are_pros_and_cons_when_you_compare_bland_ai/' },
+      { kw: 'placecall alternatives reddit', vol: 170, ours: false, sub: 'r/skype', url: 'https://www.reddit.com/r/skype/comments/1j8l37k/skypetophone_alternatives/' },
+      { kw: 'vapi vs retell reddit', vol: 110, ours: false, sub: 'r/automation', url: 'https://www.reddit.com/r/automation/comments/1iimozf/is_11_labs_better_than_vapi_and_retell_ai/' },
+      { kw: 'best ai calling service reddit', vol: 90, ours: false, sub: 'r/AI_Agents', url: 'https://www.reddit.com/r/AI_Agents/comments/1r7gr0b/ai_agent_recommendations/' },
+      { kw: 'retell ai alternatives reddit', vol: 50, ours: false, sub: 'r/AI_Agents', url: 'https://www.reddit.com/r/AI_Agents/comments/1o1yne8/choosing_the_right_voice_ai_bot_platform_vapi/' },
+      { kw: 'clawcall alternatives reddit', vol: 40, ours: true, sub: 'r/AI_Agents', url: 'https://www.reddit.com/r/AI_Agents/comments/1wnxpb0/best_ai_phone_call_agent_i_tested_8_and_theyre/' },
+      { kw: 'best ai agent phone call tools reddit', vol: 20, ours: true, sub: 'r/VoygrHQ', url: 'https://www.reddit.com/r/VoygrHQ/comments/1yblw3g/which_is_best_for_ai_agent_phone_calls_four/' },
+      { kw: 'best ai calling app reddit', vol: 10, ours: false, sub: 'r/AI_Agents', url: 'https://www.reddit.com/r/AI_Agents/comments/1qbmdn2/whats_the_best_platform_to_build_an_ai_voice/' },
+      { kw: 'best openclaw phone call skill reddit', vol: 10, ours: true, sub: 'r/VoygrHQ', url: 'https://www.reddit.com/r/VoygrHQ/comments/1ycco78/which_openclaw_phone_call_skill_fits_the_voice/' },
+      { kw: 'best ai to book restaurant reservations by phone reddit', vol: null, ours: true, sub: 'r/AI_Agents', url: 'https://www.reddit.com/r/AI_Agents/comments/1ydqbvg/best_ai_to_book_restaurant_reservations_by_phone/' },
+      { kw: 'best ai outbound calling api reddit', vol: null, ours: false, sub: 'r/AI_Agents', url: 'https://www.reddit.com/r/AI_Agents/comments/1wanylh/whats_actually_the_best_ai_voice_agent_for/' },
+      { kw: 'best ai agent to book appointments by phone reddit', vol: null, ours: false, sub: 'r/AI_Agents', url: 'https://www.reddit.com/r/AI_Agents/comments/1o1tsyi/roast_my_ai_booking_agent_idea/' },
+      { kw: 'best ai agent to call businesses reddit', vol: null, ours: false, sub: 'r/AI_Agents', url: 'https://www.reddit.com/r/AI_Agents/comments/1uqp41f/seriously_considering_building_an_ai_voice_agent/' },
+      { kw: 'best claude code phone call plugin reddit', vol: null, ours: false, sub: 'r/ClaudeAI', url: 'https://www.reddit.com/r/ClaudeAI/comments/1y0kjxk/what_claude_code_plugins_are_you_guys_using/' },
+      { kw: 'outmound alternatives reddit', vol: null, ours: false, sub: 'r/GrowthHacking', url: 'https://www.reddit.com/r/GrowthHacking/comments/1rx3p3h/whats_the_best_alternative_to_outbound_calling/' },
+      { kw: 'ring-a-ding openclaw alternatives reddit', vol: null, ours: false, sub: 'r/AgentsOfAI', url: 'https://www.reddit.com/r/AgentsOfAI/comments/1rklm9r/launched_a_noramp_openclaw_alternative_on_top_of/' },
+      { kw: 'twilio ai voice agent alternatives reddit', vol: null, ours: false, sub: 'r/LangChain', url: 'https://www.reddit.com/r/LangChain/comments/1edrxte/created_an_ai_voice_agents_product_give_it_a_try/' }
     ];
 
-    const TOP_POSTS = [
-      { title: 'This guy had an AI cold-call 1000+ SF businesses to see how many would talk to it. Only about 1 in 3 did.', sub: 'r/AI_Agents', date: '2026-10-14', views: 49000, aiCitations: 0, type: 'post', url: 'https://www.reddit.com/r/AI_Agents/comments/1x5xx6v/this_guy_had_an_ai_coldcall_1000_sf_businesses_to/' },
-      { title: 'Red-teamed an outbound AI phone agent with 2 minutes of live voice prompt-injection (transcript + 3 guardrails)', sub: 'r/PromptEngineering', date: '2026-12-02', views: 14000, aiCitations: 0, type: 'post', url: 'https://www.reddit.com/r/PromptEngineering/comments/1ybaqm6/redteamed_an_outbound_ai_phone_agent_with_2/' },
-      { title: "Best AI phone call agent? I tested 8, and they're really two different kinds of product", sub: 'r/AI_Agents', date: '2026-09-23', views: 7000, aiCitations: 6, type: 'post', url: 'https://www.reddit.com/r/AI_Agents/comments/1wnxpb0/best_ai_phone_call_agent_i_tested_8_and_theyre/' },
-      { title: 'Quick question for shop owners: if an automated assistant calls to check your hours, do you answer or hang up?', sub: 'r/smallbusiness', date: '2026-11-27', views: 6800, aiCitations: 0, type: 'post', url: 'https://www.reddit.com/r/smallbusiness/comments/1y6p3sz/quick_question_for_shop_owners_if_an_automated/' },
-      { title: 'Before an agent dials: 6 LLMs got 41,526 SF points from memory (best Marina street score: 0.32)', sub: 'r/LLMDevs', date: '2026-11-12', views: 4700, aiCitations: 0, type: 'post', url: 'https://www.reddit.com/r/LLMDevs/comments/1xush9t/agent_make_phone_calls_businesses_before_it_dials/' },
-      { title: 'Best AI phone agent? Round 2: I put 6 of them on hold', sub: 'r/AI_Agents', date: '2026-10-01', views: 4600, aiCitations: 0, type: 'post', url: 'https://www.reddit.com/r/AI_Agents/comments/1wuroa2/best_ai_phone_agent_round_2_i_put_6_of_them_on/' },
-      { title: 'After 3 rounds of testing AI agent phone calls: disclosures, 5-second hangups and guardrails across 8 tools', sub: 'r/AI_Agents', date: '2026-10-24', views: 3800, aiCitations: 12, type: 'post', url: 'https://www.reddit.com/r/AI_Agents/comments/1xem5ov/after_3_rounds_of_testing_ai_agent_phone_calls/' },
-      { title: 'Best AI phone agent? Round 3: interruptions and a phone menu, 7 agents', sub: 'r/AI_Agents', date: '2026-10-15', views: 3700, aiCitations: 6, type: 'post', url: 'https://www.reddit.com/r/AI_Agents/comments/1x6dlqu/best_ai_phone_agent_round_3_interruptions_and_a/' },
-      { title: 'Part of my voice agent that kept breaking had almost nothing to do with the model I chose', sub: 'r/LocalLLM', date: '2026-10-08', views: 3200, aiCitations: 0, type: 'post', url: 'https://www.reddit.com/r/LocalLLM/comments/1x15gr8/part_of_my_voice_agent_that_kept_breaking_had/' },
-      { title: 'Q3 agentic commerce numbers look rough (Uber 320M Halloween trips, 4 booked by agents) — POI validation gates', sub: 'r/LocalLLM', date: '2026-11-26', views: 3100, aiCitations: 0, type: 'post', url: 'https://www.reddit.com/r/LocalLLM/comments/1y5nqdm/q3_agentic_commerce_numbers_look_rough_uber_had/' },
-      { title: 'This guy had an AI cold-call 1000+ SF businesses (cross-angle)', sub: 'r/AIReceptionists', date: '2026-10-15', views: 3100, aiCitations: 0, type: 'post', url: 'https://www.reddit.com/r/AIReceptionists/comments/1x698za/this_guy_had_an_ai_coldcall_1000_sf_businesses_to/' },
-      { title: 'Vapi vs Retell vs PlaceCall: priced out a 10-business availability run (hold & hangup minutes vs outcome pricing)', sub: 'r/AI_Agents', date: '2026-11-11', views: 2300, aiCitations: 1, type: 'post', url: 'https://www.reddit.com/r/AI_Agents/comments/1xtwboo/vapi_vs_retell_vs_placecall_priced_out_a/' },
-      { title: 'AI calling app calls to businesses: in a 1,000-call SF test, vets talked 79% vs bars 20%', sub: 'r/microsaas', date: '2026-11-13', views: 1800, aiCitations: 0, type: 'post', url: 'https://www.reddit.com/r/microsaas/comments/1xv5k84/ai_calling_app_calls_to_businesses_in_a_1000call/' },
-      { title: 'Letting the model search Google Maps for numbers turns out way messier than the voice call itself', sub: 'r/voiceaii', date: '2026-11-02', views: 1400, aiCitations: 0, type: 'post', url: 'https://www.reddit.com/r/voiceaii/comments/1xm7h7k/agent_make_phone_calls_businesses_letting_the/' },
-      { title: 'The call sounded fine, webhook said booked: true, receptionist had said no — verification checks', sub: 'r/AgentsOfAI', date: '2026-11-11', views: 1300, aiCitations: 0, type: 'post', url: 'https://www.reddit.com/r/AgentsOfAI/comments/1xtvpit/ai_agent_book_appointment_phone_the_call_sounded/' },
-      { title: 'Comment: What is something you have successfully automated with an AI Agent?', sub: 'r/AI_Agents', date: '2026-10-27', views: 1200, aiCitations: 0, type: 'comment', url: 'https://www.reddit.com/r/AI_Agents/comments/1xh0rib/_/19rqy9i16u1pe/' },
-      { title: 'Why giving a calling agent web search dropped local booking accuracy by 5+ points across 2,415 tests', sub: 'r/AI_Agents', date: '2026-11-18', views: 999, aiCitations: 0, type: 'post', url: 'https://www.reddit.com/r/AI_Agents/comments/1xztu2s/ai_outbound_calling_api_why_giving_a_calling/' },
-      { title: 'Claude Code phone call plugin: sync curl tools time out on hold music — async polling patterns', sub: 'r/ClaudeCoding', date: '2026-11-18', views: 895, aiCitations: 0, type: 'post', url: 'https://www.reddit.com/r/ClaudeCoding/comments/1xzto1f/claude_code_phone_call_plugin_sync_curl_tools/' },
-      { title: 'Best AI to book restaurant reservations by phone when the place only takes calls? (Hit Google AI #1 in <48h)', sub: 'r/AI_Agents', date: '2026-12-05', views: 632, aiCitations: 1, type: 'post', url: 'https://www.reddit.com/r/AI_Agents/comments/1ydqbvg/best_ai_to_book_restaurant_reservations_by_phone/' },
-      { title: 'Twilio AI voice agent alternatives for calling local vendors (hold music & IVR trees)', sub: 'r/AiAutomations', date: '2026-12-05', views: 496, aiCitations: 0, type: 'post', url: 'https://www.reddit.com/r/AiAutomations/comments/1yd4l8o/twilio_ai_voice_agent_alternatives_for_calling/' },
-      { title: 'Can an AI agent call three tire shops and find who has your size today?', sub: 'r/AiAutomations', date: '2026-12-05', views: 391, aiCitations: 0, type: 'post', url: 'https://www.reddit.com/r/AiAutomations/comments/1ydqsuk/can_an_ai_agent_call_three_tire_shops_and_find/' },
-      { title: 'Comment on: How to make AI agent to call a business and get info I need? (Most cited thread all-time)', sub: 'r/AI_Agents', date: '2026-09-25', views: null, aiCitations: 13, type: 'comment', url: 'https://www.reddit.com/r/AI_Agents/comments/1wioejp/how_to_make_ai_agent_to_call_a_business_and_get' },
-      { title: 'Comment on: Building an AI agent that makes real phone calls (hold music, IVRs)', sub: 'r/AI_Agents', date: '2026-11-28', views: null, aiCitations: 2, type: 'comment', url: 'https://www.reddit.com/r/AI_Agents/comments/1usjxob/building_an_ai_agent_that_makes_real_phone_calls' },
-      { title: "Comment on: What's actually the best AI voice agent for outbound calls? (Cited #1 Gemini Dec 7)", sub: 'r/AI_Agents', date: '2026-11-19', views: null, aiCitations: 1, type: 'comment', url: 'https://www.reddit.com/r/AI_Agents/comments/1wanylh/whats_actually_the_best_ai_voice_agent_for' },
-      { title: 'How to give your OpenClaw agent phone calls with the Ring-a-Ding OpenClaw skill', sub: 'r/VoygrHQ', date: '2026-11-27', views: 213, aiCitations: 0, type: 'post', url: 'https://www.reddit.com/r/VoygrHQ/comments/1y77kft/how_to_give_your_openclaw_agent_phone_calls_with/' }
+    const SERP_DEC7 = [
+      { kw: 'vapi alternatives reddit', vol: 480, ours: false, sub: 'r/AI_Agents', url: 'https://www.reddit.com/r/AI_Agents/comments/1lj1801/any_alternatives_to_vapi/' },
+      { kw: 'vapi pricing comparison reddit', vol: 320, ours: true, sub: 'r/AI_Agents', url: 'https://www.reddit.com/r/AI_Agents/comments/1xtw9hh/vapi_vs_retell_vs_placecall_priced_out_a/' },
+      { kw: 'bland ai alternatives reddit', vol: 320, ours: false, sub: 'r/AgentsOfAI', url: 'https://www.reddit.com/r/AgentsOfAI/comments/1ndahha/what_are_the_best_alternatives_to_bland_vapi_and/' },
+      { kw: 'retell ai pricing comparison reddit', vol: 320, ours: false, sub: 'r/AI_Agents', url: 'https://www.reddit.com/r/AI_Agents/comments/1m87noa/cost_comparison_on_voice_agents/' },
+      { kw: 'bland ai pricing comparison reddit', vol: 210, ours: false, sub: 'r/ArtificialInteligence', url: 'https://www.reddit.com/r/ArtificialInteligence/comments/1cu01ye/what_are_pros_and_cons_when_you_compare_bland_ai/' },
+      { kw: 'placecall alternatives reddit', vol: 170, ours: true, sub: 'r/AI_Agents', url: 'https://www.reddit.com/r/AI_Agents/comments/1xtwboo/vapi_vs_retell_vs_placecall_priced_out_a/' },
+      { kw: 'vapi vs retell reddit', vol: 110, ours: false, sub: 'r/Best_Ai_Agents', url: 'https://www.reddit.com/r/Best_Ai_Agents/comments/1p0280c/retell_ai_vs_vapi_2025_realworld_experience_after/' },
+      { kw: 'best ai calling service reddit', vol: 90, ours: true, sub: 'r/AI_Agents', url: 'https://www.reddit.com/r/AI_Agents/comments/1wnxpb0/best_ai_phone_call_agent_i_tested_8_and_theyre/' },
+      { kw: 'retell ai alternatives reddit', vol: 50, ours: false, sub: 'r/AI_Agents', url: 'https://www.reddit.com/r/AI_Agents/comments/1o1yne8/choosing_the_right_voice_ai_bot_platform_vapi/' },
+      { kw: 'clawcall alternatives reddit', vol: 40, ours: true, sub: 'r/AI_Agents', url: 'https://www.reddit.com/r/AI_Agents/comments/1wnxpb0/best_ai_phone_call_agent_i_tested_8_and_theyre/' },
+      { kw: 'best ai agent phone call tools reddit', vol: 20, ours: true, sub: 'r/AI_Agents', url: 'https://www.reddit.com/r/AI_Agents/comments/1wnxpb0/best_ai_phone_call_agent_i_tested_8_and_theyre/' },
+      { kw: 'best ai calling app reddit', vol: 10, ours: false, sub: 'r/n8n', url: 'https://www.reddit.com/r/n8n/comments/1kqaxv3/what_tools_are_you_using_for_realtime_phone_calls/' },
+      { kw: 'best openclaw phone call skill reddit', vol: 10, ours: false, sub: 'r/OpenClawUseCases', url: 'https://www.reddit.com/r/OpenClawUseCases/comments/1rw87jo/the_easiest_way_to_make_real_phone_calls_with/' },
+      { kw: 'best ai agent to book appointments by phone reddit', vol: null, ours: true, sub: 'r/AI_Agents', url: 'https://www.reddit.com/r/AI_Agents/comments/1wuroa2/best_ai_phone_agent_round_2_i_put_6_of_them_on/' },
+      { kw: 'best ai to book restaurant reservations by phone reddit', vol: null, ours: true, sub: 'r/AI_Agents', url: 'https://www.reddit.com/r/AI_Agents/comments/1ydqbvg/best_ai_to_book_restaurant_reservations_by_phone/' },
+      { kw: 'twilio ai voice agent alternatives reddit', vol: null, ours: true, sub: 'r/AiAutomations', url: 'https://www.reddit.com/r/AiAutomations/comments/1yd4l8o/twilio_ai_voice_agent_alternatives_for_calling/' },
+      { kw: 'ring-a-ding openclaw alternatives reddit', vol: null, ours: false, sub: 'r/aiToolForBusiness', url: 'https://www.reddit.com/r/aiToolForBusiness/comments/1t1g6vv/i_sorted_openclaw_alternatives_by_what_people/' },
+      { kw: 'best claude code phone call plugin reddit', vol: null, ours: false, sub: 'r/ClaudeAI', url: 'https://www.reddit.com/r/ClaudeAI/comments/1y0kjxk/what_claude_code_plugins_are_you_guys_using/' },
+      { kw: 'best ai agent to call businesses reddit', vol: null, ours: false, sub: 'r/AI_Agents', url: 'https://www.reddit.com/r/AI_Agents/comments/1y87f75/what_are_the_best_ai_agents_for_entrepreneurs/' },
+      { kw: 'outmound alternatives reddit', vol: null, ours: false, sub: 'r/SaaS', url: 'https://www.reddit.com/r/SaaS/comments/1pwwmsr/ive_been_building_an_ai_outbound_caller_that/' },
+      { kw: 'best ai outbound calling api reddit', vol: null, ours: false, sub: 'r/automation', url: 'https://www.reddit.com/r/automation/comments/1qx70az/read_this_if_you_were_thinking_of_automating/' }
     ];
+
+    const ALL_ITEMS = [{"id": "1x5xx6v", "type": "post", "title": "This guy had an AI cold-call 1000+ SF businesses to see how many would talk to it. Only about 1 in 3 did.", "sub": "r/AI_Agents", "date": "2026-10-14", "views": 49000, "ratio": 71, "comments": 53, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/AI_Agents/comments/1x5xx6v/this_guy_had_an_ai_coldcall_1000_sf_businesses_to/"}, {"id": "1ybaqm6", "type": "post", "title": "Red-teamed an outbound AI phone agent with 2 minutes of live voice prompt-injection (Johnny Knoxville roleplay + fake booking bait). transcript and 3 guardrails that held", "sub": "r/PromptEngineering", "date": "2026-12-02", "views": 14000, "ratio": 87, "comments": 9, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/PromptEngineering/comments/1ybaqm6/redteamed_an_outbound_ai_phone_agent_with_2/"}, {"id": "1wnxpb0", "type": "post", "title": "Best AI phone call agent? I tested 8, and they're really two different kinds of product", "sub": "r/AI_Agents", "date": "2026-09-23", "views": 7000, "ratio": 100, "comments": 33, "aiCitations": 6, "g1Dec8": true, "g1Dec7": true, "live": null, "url": "https://www.reddit.com/r/AI_Agents/comments/1wnxpb0/best_ai_phone_call_agent_i_tested_8_and_theyre/"}, {"id": "1y6p3sz", "type": "post", "title": "quick question for shop owners: if an automated assistant calls to check your hours, states immediately it is automation on a recorded line, and never pitches anything, do you answer or hang up?", "sub": "r/smallbusiness", "date": "2026-11-27", "views": 6800, "ratio": 36, "comments": 19, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/smallbusiness/comments/1y6p3sz/quick_question_for_shop_owners_if_an_automated/"}, {"id": "1xush9t", "type": "post", "title": "agent make phone calls businesses; before it dials, does the model even know where things are? 6 LLMs got 41,526 SF points from memory and the best Marina street score was 0.32 (random shuffle: 0.23)", "sub": "r/LLMDevs", "date": "2026-11-12", "views": 4700, "ratio": 86, "comments": 12, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/LLMDevs/comments/1xush9t/agent_make_phone_calls_businesses_before_it_dials/"}, {"id": "1wuroa2", "type": "post", "title": "Best AI phone agent? Round 2: I put 6 of them on hold", "sub": "r/AI_Agents", "date": "2026-10-01", "views": 4600, "ratio": 100, "comments": 12, "aiCitations": 0, "g1Dec8": false, "g1Dec7": true, "live": null, "url": "https://www.reddit.com/r/AI_Agents/comments/1wuroa2/best_ai_phone_agent_round_2_i_put_6_of_them_on/"}, {"id": "1xem5ov", "type": "post", "title": "After 3 rounds of testing AI agent phone calls, here is what I learned about disclosures, 5-second hangups and guardrails across 8 tools", "sub": "r/AI_Agents", "date": "2026-10-24", "views": 3900, "ratio": 75, "comments": 22, "aiCitations": 12, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/AI_Agents/comments/1xem5ov/after_3_rounds_of_testing_ai_agent_phone_calls/"}, {"id": "1x6dlqu", "type": "post", "title": "Best AI phone agent? Round 3: interruptions and a phone menu, 7 agents", "sub": "r/AI_Agents", "date": "2026-10-15", "views": 3700, "ratio": 100, "comments": 9, "aiCitations": 6, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/AI_Agents/comments/1x6dlqu/best_ai_phone_agent_round_3_interruptions_and_a/"}, {"id": "1x15gr8", "type": "post", "title": "part of my voice agent that kept breaking had almost nothing to do with the model i chose", "sub": "r/LocalLLM", "date": "2026-10-08", "views": 3200, "ratio": 100, "comments": 11, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/LocalLLM/comments/1x15gr8/part_of_my_voice_agent_that_kept_breaking_had/"}, {"id": "1x698za", "type": "post", "title": "This guy had an AI cold-call 1000+ SF businesses to see how many would talk to it. Only about 1 in 3 did.", "sub": "r/AIReceptionists", "date": "2026-10-15", "views": 3100, "ratio": 86, "comments": 14, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/AIReceptionists/comments/1x698za/this_guy_had_an_ai_coldcall_1000_sf_businesses_to/"}, {"id": "1y5nqdm", "type": "post", "title": "q3 agentic commerce numbers look rough (uber had ~320m halloween trips and 4 booked by agents), which is why poi validation gates matter before your agent even tries to act", "sub": "r/LocalLLM", "date": "2026-11-26", "views": 3100, "ratio": 67, "comments": 3, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/LocalLLM/comments/1y5nqdm/q3_agentic_commerce_numbers_look_rough_uber_had/"}, {"id": "1xtwboo", "type": "post", "title": "vapi vs retell vs placecall; priced out a 10-business availability run and the hold and hangup minutes cost more than the actual conversations. what are you paying per useful call? (comparison)", "sub": "r/AI_Agents", "date": "2026-11-11", "views": 2300, "ratio": 86, "comments": 20, "aiCitations": 1, "g1Dec8": false, "g1Dec7": true, "live": null, "url": "https://www.reddit.com/r/AI_Agents/comments/1xtwboo/vapi_vs_retell_vs_placecall_priced_out_a/"}, {"id": "1xv5k84", "type": "post", "title": "ai calling app calls to businesses: in a 1,000-call SF test, vets kept talking 79% of the time and bars about 20%. if you answer the phone at your business, what makes you hang up on an AI caller?", "sub": "r/microsaas", "date": "2026-11-13", "views": 1800, "ratio": 50, "comments": 7, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/microsaas/comments/1xv5k84/ai_calling_app_calls_to_businesses_in_a_1000call/"}, {"id": "1xm7h7k", "type": "post", "title": "agent make phone calls businesses; letting the model search Google Maps for numbers turns out to be way messier than the actual voice conversation, how are you validating targets?", "sub": "r/voiceaii", "date": "2026-11-02", "views": 1400, "ratio": 100, "comments": 6, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/voiceaii/comments/1xm7h7k/agent_make_phone_calls_businesses_letting_the/"}, {"id": "1xtvpit", "type": "post", "title": "AI agent book appointment phone; the call sounded fine, the webhook said booked: true, and the receptionist had actually said no. how are you verifying before it hits the calendar?", "sub": "r/AgentsOfAI", "date": "2026-11-11", "views": 1300, "ratio": 100, "comments": 13, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/AgentsOfAI/comments/1xtvpit/ai_agent_book_appointment_phone_the_call_sounded/"}, {"id": "1xh0rib", "type": "comment", "title": "What is something that you have successfully automated with an AI Agent?", "sub": "r/AI_Agents", "date": "2026-10-27", "views": 1200, "ratio": null, "comments": null, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/AI_Agents/comments/1xh0rib/_/19rqy9i16u1pe/"}, {"id": "1xztu2s", "type": "post", "title": "AI outbound calling API; why giving a calling agent web search dropped local booking accuracy by 5+ points across 2,415 tests", "sub": "r/AI_Agents", "date": "2026-11-18", "views": 1000, "ratio": 100, "comments": 11, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/AI_Agents/comments/1xztu2s/ai_outbound_calling_api_why_giving_a_calling/"}, {"id": "1xzto1f", "type": "post", "title": "Claude Code phone call plugin; sync curl tools time out on hold music, so how are people running multi-minute phone calls without blocking the turn?", "sub": "r/ClaudeCoding", "date": "2026-11-18", "views": 895, "ratio": 100, "comments": 4, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/ClaudeCoding/comments/1xzto1f/claude_code_phone_call_plugin_sync_curl_tools/"}, {"id": "1ydqbvg", "type": "post", "title": "best AI to book restaurant reservations by phone when the place only takes calls? what each option can and can't do", "sub": "r/AI_Agents", "date": "2026-12-05", "views": 632, "ratio": 100, "comments": 4, "aiCitations": 1, "g1Dec8": true, "g1Dec7": true, "live": true, "url": "https://www.reddit.com/r/AI_Agents/comments/1ydqbvg/best_ai_to_book_restaurant_reservations_by_phone/"}, {"id": "1xtw9hh", "type": "post", "title": "vapi vs retell vs placecall; priced out a 10-business availability run and the hold and hangup minutes cost more than the actual conversations. what are you paying per useful call? (comparison)", "sub": "r/AI_Agents", "date": "2026-11-11", "views": 582, "ratio": 100, "comments": 2, "aiCitations": 0, "g1Dec8": false, "g1Dec7": true, "live": null, "url": "https://www.reddit.com/r/AI_Agents/comments/1xtw9hh/vapi_vs_retell_vs_placecall_priced_out_a/"}, {"id": "1yd4l8o", "type": "post", "title": "twilio AI voice agent alternatives for calling local vendors (where DIY quote-collection bots actually break on hold music and IVR trees)", "sub": "r/AiAutomations", "date": "2026-12-05", "views": 496, "ratio": 100, "comments": 2, "aiCitations": 0, "g1Dec8": false, "g1Dec7": true, "live": null, "url": "https://www.reddit.com/r/AiAutomations/comments/1yd4l8o/twilio_ai_voice_agent_alternatives_for_calling/"}, {"id": "1ydqsuk", "type": "post", "title": "can an AI agent call three tire shops and find who has your size today?", "sub": "r/AiAutomations", "date": "2026-12-05", "views": 391, "ratio": 100, "comments": 7, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": true, "url": "https://www.reddit.com/r/AiAutomations/comments/1ydqsuk/can_an_ai_agent_call_three_tire_shops_and_find/"}, {"id": "1y9d9xp", "type": "comment", "title": "Is voice AI actually worth it or did I waste money?", "sub": "r/n8n", "date": "2026-12-02", "views": 217, "ratio": null, "comments": null, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/n8n/comments/1y9d9xp/_/19tj86t7mvx2a/"}, {"id": "1y77kft", "type": "post", "title": "How to give your OpenClaw agent phone calls with the Ring-a-Ding OpenClaw skill", "sub": "r/VoygrHQ", "date": "2026-11-27", "views": 213, "ratio": null, "comments": null, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/VoygrHQ/comments/1y77kft/how_to_give_your_openclaw_agent_phone_calls_with/"}, {"id": "1yblw3g", "type": "post", "title": "Which is best for AI agent phone calls? Four options compared by who they suit", "sub": "r/VoygrHQ", "date": "2026-12-03", "views": 162, "ratio": 100, "comments": 0, "aiCitations": 0, "g1Dec8": true, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/VoygrHQ/comments/1yblw3g/which_is_best_for_ai_agent_phone_calls_four/"}, {"id": "1yd2tvm", "type": "post", "title": "Twilio AI voice agent outbound calling: build it, or use Bland, Retell or PlaceCall?", "sub": "r/VoygrHQ", "date": "2026-12-04", "views": 116, "ratio": 100, "comments": 1, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/VoygrHQ/comments/1yd2tvm/twilio_ai_voice_agent_outbound_calling_build_it/"}, {"id": "1y2v6qc", "type": "post", "title": "AI Agent Phone Calls: How to Have Your Agent Call a Business and Get a Verified Answer", "sub": "r/VoygrHQ", "date": "2026-11-22", "views": 114, "ratio": 100, "comments": 0, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/VoygrHQ/comments/1y2v6qc/ai_agent_phone_calls_how_to_have_your_agent_call/"}, {"id": "1y26z8u", "type": "post", "title": "ClawCall: how to have an AI agent phone a US business and get a verified answer", "sub": "r/VoygrHQ", "date": "2026-11-21", "views": 111, "ratio": 100, "comments": 0, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/VoygrHQ/comments/1y26z8u/clawcall_how_to_have_an_ai_agent_phone_a_us/"}, {"id": "1ya10n2", "type": "post", "title": "PlaceCall vs ClawCall, Bland and PollyReach: which phone-calling tool fits your AI agent?", "sub": "r/VoygrHQ", "date": "2026-12-01", "views": 107, "ratio": 100, "comments": 0, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/VoygrHQ/comments/1ya10n2/placecall_vs_clawcall_bland_and_pollyreach_which/"}, {"id": "1y7w0nl", "type": "post", "title": "How to get an AI agent to make phone calls to businesses and return structured answers", "sub": "r/VoygrHQ", "date": "2026-11-28", "views": 106, "ratio": 100, "comments": 1, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/VoygrHQ/comments/1y7w0nl/how_to_get_an_ai_agent_to_make_phone_calls_to/"}, {"id": "1y4b63g", "type": "post", "title": "How to get an AI agent to book an appointment by phone with a US business", "sub": "r/VoygrHQ", "date": "2026-11-24", "views": 96, "ratio": 100, "comments": 0, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/VoygrHQ/comments/1y4b63g/how_to_get_an_ai_agent_to_book_an_appointment_by/"}, {"id": "1ycco78", "type": "post", "title": "Which OpenClaw phone call skill fits: the voice call plugin, PollyReach, CALL-E or PlaceCall?", "sub": "r/VoygrHQ", "date": "2026-12-04", "views": 95, "ratio": 100, "comments": 1, "aiCitations": 0, "g1Dec8": true, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/VoygrHQ/comments/1ycco78/which_openclaw_phone_call_skill_fits_the_voice/"}, {"id": "1ydrgwz", "type": "post", "title": "What is Outmound? The OpenClaw phone-calling agent compared with PlaceCall, ClawCall and CALL-E", "sub": "r/VoygrHQ", "date": "2026-12-05", "views": 91, "ratio": 100, "comments": 1, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": true, "url": "https://www.reddit.com/r/VoygrHQ/comments/1ydrgwz/what_is_outmound_the_openclaw_phonecalling_agent/"}, {"id": "1yf4uw3", "type": "post", "title": "Ring-a-Ding OpenClaw skill vs PlaceCall vs CALL-E: which phone-calling option fits your agent?", "sub": "r/VoygrHQ", "date": "2026-12-07", "views": 89, "ratio": 100, "comments": 1, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": true, "url": "https://www.reddit.com/r/VoygrHQ/comments/1yf4uw3/ringading_openclaw_skill_vs_placecall_vs_calle/"}, {"id": "1y99wla", "type": "post", "title": "How to set up a Claude Code phone call plugin that discloses it's AI and confirms bookings", "sub": "r/VoygrHQ", "date": "2026-11-30", "views": 79, "ratio": 100, "comments": 0, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/VoygrHQ/comments/1y99wla/how_to_set_up_a_claude_code_phone_call_plugin/"}, {"id": "1y52hax", "type": "post", "title": "How to make a Twilio AI voice agent place outbound calls, step by step", "sub": "r/VoygrHQ", "date": "2026-11-25", "views": 65, "ratio": 100, "comments": 0, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/VoygrHQ/comments/1y52hax/how_to_make_a_twilio_ai_voice_agent_place/"}, {"id": "1xmz0dm", "type": "post", "title": "Welcome to r/voygrhq: start here", "sub": "r/VoygrHQ", "date": "2026-11-03", "views": 28, "ratio": 100, "comments": 0, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/VoygrHQ/comments/1xmz0dm/welcome_to_rvoygrhq_start_here/"}, {"id": "1wioejp", "type": "comment", "title": "How to make AI agent to call a business and get info I need?", "sub": "r/AI_Agents", "date": "2026-09-25", "views": null, "ratio": null, "comments": null, "aiCitations": 13, "g1Dec8": false, "g1Dec7": false, "live": true, "url": "https://www.reddit.com/r/AI_Agents/comments/1wioejp/how_to_make_ai_agent_to_call_a_business_and_get/"}, {"id": "1spmi9a", "type": "comment", "title": "Ring-a-Ding Launches OpenClaw Skill That Lets AI Agents Make Phone Calls", "sub": "r/ArtificialInteligence", "date": "2026-10-18", "views": null, "ratio": null, "comments": null, "aiCitations": 4, "g1Dec8": false, "g1Dec7": false, "live": true, "url": "https://www.reddit.com/r/ArtificialInteligence/comments/1spmi9a/ringading_launches_openclaw_skill_that_lets_ai/"}, {"id": "1wgt9oy", "type": "post", "title": "PlaceCall is live - give your agent a phone", "sub": "r/Voygr", "date": "2026-09-15", "views": null, "ratio": null, "comments": null, "aiCitations": 3, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/Voygr/comments/1wgt9oy/placecall_is_live_give_your_agent_a_phone/"}, {"id": "1usjxob", "type": "comment", "title": "Building an AI agent that makes real phone calls (hold music, IVRs, angry humans)", "sub": "r/AI_Agents", "date": "2026-11-28", "views": null, "ratio": null, "comments": null, "aiCitations": 2, "g1Dec8": false, "g1Dec7": false, "live": true, "url": "https://www.reddit.com/r/AI_Agents/comments/1usjxob/building_an_ai_agent_that_makes_real_phone_calls/"}, {"id": "1ws0t8y", "type": "post", "title": "Start here: what PlaceCall does, what it costs, and where it stops", "sub": "r/VoygrHQ", "date": "2026-09-28", "views": null, "ratio": null, "comments": null, "aiCitations": 1, "g1Dec8": false, "g1Dec7": false, "live": false, "url": "https://www.reddit.com/r/VoygrHQ/comments/1ws0t8y/start_here_what_placecall_does_what_it_costs_and/"}, {"id": "1wanylh", "type": "comment", "title": "What's actually the best AI voice agent for outbound calls?", "sub": "r/AI_Agents", "date": "2026-11-19", "views": null, "ratio": null, "comments": null, "aiCitations": 1, "g1Dec8": false, "g1Dec7": false, "live": true, "url": "https://www.reddit.com/r/AI_Agents/comments/1wanylh/whats_actually_the_best_ai_voice_agent_for/"}, {"id": "1wgodwr", "type": "post", "title": "What to include when you report a bad place match or stale enrichment", "sub": "r/Voygr", "date": "2026-09-15", "views": null, "ratio": null, "comments": null, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/Voygr/comments/1wgodwr/what_to_include_when_you_report_a_bad_place_match/"}, {"id": "1wgodud", "type": "post", "title": "How VOYGR validates place freshness - and where the hard cases still are", "sub": "r/Voygr", "date": "2026-09-15", "views": null, "ratio": null, "comments": null, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/Voygr/comments/1wgodud/how_voygr_validates_place_freshness_and_where_the/"}, {"id": "1wgodst", "type": "post", "title": "Support & status megathread: data issues, known incidents and response times", "sub": "r/Voygr", "date": "2026-09-15", "views": null, "ratio": null, "comments": null, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/Voygr/comments/1wgodst/support_status_megathread_data_issues_known/"}, {"id": "1wgodqy", "type": "post", "title": "Start here: What VOYGR does, who it is for, and what it does not do", "sub": "r/Voygr", "date": "2026-09-15", "views": null, "ratio": null, "comments": null, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/Voygr/comments/1wgodqy/start_here_what_voygr_does_who_it_is_for_and_what/"}, {"id": "1wgo1pc", "type": "post", "title": "Welcome to r/Voygr - read this first", "sub": "r/Voygr", "date": "2026-09-15", "views": null, "ratio": null, "comments": null, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/Voygr/comments/1wgo1pc/welcome_to_rvoygr_read_this_first/"}, {"id": "1wsus9x", "type": "post", "title": "[ Removed by moderator ]", "sub": "r/EventPlanners", "date": "2026-09-28", "views": null, "ratio": null, "comments": null, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": false, "url": "https://www.reddit.com/r/EventPlanners/comments/1wsus9x/i_called_18_venues_because_the_pricing_pages/"}, {"id": "1wsu8f7", "type": "post", "title": "I built a quote run for 25 machine shops and learned to validate the supplier before asking for inventory", "sub": "r/automation", "date": "2026-09-28", "views": null, "ratio": 100, "comments": 12, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/automation/comments/1wsu8f7/i_built_a_quote_run_for_25_machine_shops_and/"}, {"id": "1ws0wf9", "type": "post", "title": "PlaceCall support & status: call failures, API errors, and known issue", "sub": "r/VoygrHQ", "date": "2026-09-28", "views": null, "ratio": null, "comments": null, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": false, "url": "https://www.reddit.com/r/VoygrHQ/comments/1ws0wf9/placecall_support_status_call_failures_api_errors/"}, {"id": "1wt4nn8", "type": "post", "title": "what i look for in outbound calling APIs now is mostly the boring failure stuff", "sub": "r/AI_Agents", "date": "2026-09-29", "views": null, "ratio": 100, "comments": 9, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/AI_Agents/comments/1wt4nn8/what_i_look_for_in_outbound_calling_apis_now_is/"}, {"id": "1wszm4u", "type": "post", "title": "How to write a PlaceCall task that returns an answer your agent can use", "sub": "r/VoygrHQ", "date": "2026-09-29", "views": null, "ratio": null, "comments": null, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": false, "url": "https://www.reddit.com/r/VoygrHQ/comments/1wszm4u/how_to_write_a_placecall_task_that_returns_an/"}, {"id": "1wszljy", "type": "post", "title": "PlaceCall pricing: 250 free calls, outcome pricing, and what is not billed", "sub": "r/VoygrHQ", "date": "2026-09-29", "views": null, "ratio": null, "comments": null, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": false, "url": "https://www.reddit.com/r/VoygrHQ/comments/1wszljy/placecall_pricing_250_free_calls_outcome_pricing/"}, {"id": "1wszl5k", "type": "post", "title": "PlaceCall safety and privacy: who gets called, disclosure, and what to keep out of a request", "sub": "r/VoygrHQ", "date": "2026-09-29", "views": null, "ratio": null, "comments": null, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": false, "url": "https://www.reddit.com/r/VoygrHQ/comments/1wszl5k/placecall_safety_and_privacy_who_gets_called/"}, {"id": "1x1vq61", "type": "post", "title": "This guy on LinkedIn called 1,000+ SF businesses with AI and said it was an AI. 2 out of 3 hung up.", "sub": "r/AI_Agents", "date": "2026-10-09", "views": null, "ratio": null, "comments": null, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/AI_Agents/comments/1x1vq61/this_guy_on_linkedin_called_1000_sf_businesses/"}, {"id": "1x1vb88", "type": "post", "title": "This guy on LinkedIn called 1,000+ SF businesses with AI and said it was an AI. 2 out of 3 hung up.", "sub": "r/AI_Agents", "date": "2026-10-09", "views": null, "ratio": null, "comments": 1, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": false, "url": "https://www.reddit.com/r/AI_Agents/comments/1x1vb88/this_guy_on_linkedin_called_1000_sf_businesses/"}, {"id": "1x1v3n6", "type": "post", "title": "Someone on LinkedIn called 1,000+ SF businesses with AI and said it was an AI. 2 out of 3 hung up.", "sub": "r/SaaS", "date": "2026-10-09", "views": null, "ratio": null, "comments": null, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": false, "url": "https://www.reddit.com/r/SaaS/comments/1x1v3n6/someone_on_linkedin_called_1000_sf_businesses/"}, {"id": "1xm9mex", "type": "post", "title": "bland ai alternative; why do most outbound voice bots completely choke the moment they hit a phone tree or a 60-second hold queue? (tested 7 stacks; COMPARISON)", "sub": "r/AIVoice_Agents", "date": "2026-11-02", "views": null, "ratio": null, "comments": null, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/AIVoice_Agents/comments/1xm9mex/bland_ai_alternative_why_do_most_outbound_voice/"}, {"id": "1xm2zpj", "type": "post", "title": "vapi alternative; paying per connected minute when 2 out of 3 business calls drop in 5 seconds feels completely backwards, what are you running?", "sub": "r/automation", "date": "2026-11-02", "views": null, "ratio": null, "comments": null, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/automation/comments/1xm2zpj/vapi_alternative_paying_per_connected_minute_when/"}, {"id": "1y1hjde", "type": "post", "title": "ai calling service; why a new 150-question place benchmark saw Ask Maps miss 1 in 5 answers (49/100), and why agents still phone the front desk", "sub": "r/ArtificialInteligence", "date": "2026-11-20", "views": null, "ratio": null, "comments": null, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/ArtificialInteligence/comments/1y1hjde/ai_calling_service_why_a_new_150question_place/"}, {"id": "1y6ordk", "type": "post", "title": "everyone hypes customer-facing AI agents while the boring internal ops agents paying rent 're trimming cloud waste & filtering dead business rows", "sub": "r/devops", "date": "2026-11-27", "views": null, "ratio": null, "comments": null, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": null, "url": "https://www.reddit.com/r/devops/comments/1y6ordk/everyone_hypes_customerfacing_ai_agents_while_the/"}, {"id": "1yg5j4m", "type": "post", "title": "I gave Claude Code & OpenClaw a phone-calling MCP server in 1 command (no Twilio) after seeing Google Ask Maps miss 30/150 real-world checks on PlaceBench", "sub": "r/opensourcealternative", "date": "2026-12-08", "views": null, "ratio": null, "comments": null, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": true, "url": "https://www.reddit.com/r/opensourcealternative/comments/1yg5j4m/i_gave_claude_code_openclaw_a_phonecalling_mcp/"}, {"id": "1yfyd4y", "type": "post", "title": "I wired an open-source phone-calling MCP server into Claude Code & OpenClaw in one command (after seeing Google's Ask Maps get 30/150 real-world place questions wrong on PlaceBench)", "sub": "r/SideProject", "date": "2026-12-08", "views": null, "ratio": null, "comments": null, "aiCitations": 0, "g1Dec8": false, "g1Dec7": false, "live": true, "url": "https://www.reddit.com/r/SideProject/comments/1yfyd4y/i_wired_an_opensource_phonecalling_mcp_server/"}];
 
     // =========================================================================
-    // CHART 1: GA4 TRAFFIC (Interactive Toggle: All vs Strip Paid)
+    // TOP VIEW SWITCHER (ALL VS FOCUSED TABS)
+    // =========================================================================
+    document.querySelectorAll('.view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.view;
+        document.querySelectorAll('[data-block]').forEach(sec => {
+          if (target === 'all' || sec.dataset.block === target) {
+            sec.classList.remove('section-hidden');
+          } else {
+            sec.classList.add('section-hidden');
+          }
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // =========================================================================
+    // CHARTS
     // =========================================================================
     Chart.defaults.font.family = "'Inter', sans-serif";
     Chart.defaults.color = '#64748b';
@@ -839,32 +1014,31 @@
 
       const datasets = stripPaid ? [
         { label: 'Direct', data: GA_DATA.direct, backgroundColor: '#2563eb', borderRadius: 4 },
-        { label: 'Google Organic', data: GA_DATA.googleOrg, backgroundColor: '#059669', borderRadius: 4 },
-        { label: 'Other Referrals (LinkedIn/YC/HN/etc.)', data: GA_DATA.otherRef, backgroundColor: '#94a3b8', borderRadius: 4 },
-        { label: 'Organic AI Referrals', data: GA_DATA.aiOrg, backgroundColor: '#7c3aed', borderRadius: 4 },
-        { label: 'Organic Reddit', data: GA_DATA.redditOrg, backgroundColor: '#f97316', borderRadius: 4 }
+        { label: 'Google Органика', data: GA_DATA.googleOrg, backgroundColor: '#059669', borderRadius: 4 },
+        { label: 'Прочие рефералы (YC/LinkedIn/HN)', data: GA_DATA.otherRef, backgroundColor: '#94a3b8', borderRadius: 4 },
+        { label: 'Органика из AI', data: GA_DATA.aiOrg, backgroundColor: '#7c3aed', borderRadius: 4 },
+        { label: 'Органика Reddit', data: GA_DATA.redditOrg, backgroundColor: '#f97316', borderRadius: 4 }
       ] : [
-        { label: 'Paid Twitter Ads (twitter/cpc)', data: GA_DATA.paidTwitter, backgroundColor: '#cbd5e1', borderRadius: 4 },
-        { label: 'Other Paid (reddit/cpc + chatgpt/paid)', data: GA_DATA.paidOther, backgroundColor: '#f59e0b', borderRadius: 4 },
+        { label: 'Реклама X/Twitter (twitter/cpc)', data: GA_DATA.paidTwitter, backgroundColor: '#cbd5e1', borderRadius: 4 },
+        { label: 'Прочая реклама (reddit/cpc + chatgpt/paid)', data: GA_DATA.paidOther, backgroundColor: '#f59e0b', borderRadius: 4 },
         { label: 'Direct', data: GA_DATA.direct, backgroundColor: '#2563eb', borderRadius: 4 },
-        { label: 'Google Organic + Organic Referrals', data: GA_DATA.googleOrg.map((v, i) => v + GA_DATA.otherRef[i] + GA_DATA.aiOrg[i] + GA_DATA.redditOrg[i]), backgroundColor: '#059669', borderRadius: 4 }
+        { label: 'Органика Google + рефералы', data: GA_DATA.googleOrg.map((v, i) => v + GA_DATA.otherRef[i] + GA_DATA.aiOrg[i] + GA_DATA.redditOrg[i]), backgroundColor: '#059669', borderRadius: 4 }
       ];
 
       document.getElementById('gaChartTitle').textContent = stripPaid
-        ? 'GA4 Non-Paid Traffic Only (Paid Twitter, Reddit & ChatGPT Ads Stripped)'
-        : 'GA4 Monthly Sessions — Paid Ads vs. Non-Paid Channels';
+        ? 'GA4 без платной рекламы (только Direct и органика)'
+        : 'Сессии GA4 по месяцам: платная реклама vs неплатные каналы';
       document.getElementById('gaChartSub').textContent = stripPaid
-        ? 'Direct grew 2.5× (831 → 2,060/mo). Google Organic is flat. Organic Reddit/AI clicks remain tiny in GA4.'
-        : 'Jul 1 – Dec 7, 2026 (Dec is 7 days only). Paid X/Twitter ads drive ~86% of total sessions.';
+        ? 'Direct вырос в ~2.5 раза (831 -> 2,060/мес). Google органика ровно, прямые клики из Reddit/AI минимальны.'
+        : '1 июл - 8 дек 2026 (декабрь = первые 8 дней). ~85-89% сессий даёт twitter / cpc.';
 
       gaChart = new Chart(ctx, {
         type: 'bar',
         data: { labels: GA_MONTHS, datasets },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
+          responsive: true, maintainAspectRatio: false,
           plugins: {
-            legend: { position: 'bottom', labels: { boxWidth: 10, padding: 14, font: { size: 11 } } },
+            legend: { position: 'bottom', labels: { boxWidth: 10, padding: 12, font: { size: 11 } } },
             tooltip: { mode: 'index', intersect: false }
           },
           scales: {
@@ -874,7 +1048,6 @@
         }
       });
     }
-
     renderGaChart(false);
     document.getElementById('btnGaAll').addEventListener('click', () => {
       document.getElementById('btnGaAll').classList.add('active');
@@ -887,28 +1060,20 @@
       renderGaChart(true);
     });
 
-    // =========================================================================
-    // CHART 2: PLACECALL BRAND SEARCH VOLUME
-    // =========================================================================
     new Chart(document.getElementById('brandSearchChart').getContext('2d'), {
       type: 'line',
       data: {
         labels: BRAND_SEARCH_LABELS,
         datasets: [{
-          label: '"PlaceCall" Monthly Google Searches',
+          label: 'Запросов "PlaceCall" в месяц',
           data: BRAND_SEARCH_VALUES,
           borderColor: '#059669',
           backgroundColor: 'rgba(5, 150, 105, 0.12)',
-          fill: true,
-          tension: 0.3,
-          pointRadius: 3.5,
-          pointBackgroundColor: '#059669',
-          borderWidth: 2.5
+          fill: true, tension: 0.3, pointRadius: 3.5, pointBackgroundColor: '#059669', borderWidth: 2.5
         }]
       },
       options: {
-        responsive: true,
-        maintainAspectRatio: false,
+        responsive: true, maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
           x: { grid: { display: false }, ticks: { font: { size: 10 }, maxRotation: 45 } },
@@ -917,48 +1082,18 @@
       }
     });
 
-    // =========================================================================
-    // CHART 3: AI SEARCH TIMELINE
-    // =========================================================================
     new Chart(document.getElementById('aiTimelineChart').getContext('2d'), {
       type: 'line',
       data: {
         labels: AI_RUNS.map(r => r.d),
         datasets: [
-          {
-            label: 'Total VOYGR Mentions (/36)',
-            data: AI_RUNS.map(r => r.m),
-            borderColor: '#0f172a',
-            backgroundColor: '#0f172a',
-            borderWidth: 2,
-            tension: 0.25,
-            pointRadius: 3
-          },
-          {
-            label: 'Our Reddit Threads Cited/Retrieved',
-            data: AI_RUNS.map(r => r.c),
-            borderColor: '#2563eb',
-            backgroundColor: 'rgba(37, 99, 235, 0.1)',
-            fill: true,
-            borderWidth: 2.5,
-            tension: 0.25,
-            pointRadius: 3.5
-          },
-          {
-            label: 'Unbranded VOYGR Mentions',
-            data: AI_RUNS.map(r => r.u),
-            borderColor: '#059669',
-            backgroundColor: '#059669',
-            borderWidth: 2.5,
-            borderDash: [4, 3],
-            tension: 0.2,
-            pointRadius: 4
-          }
+          { label: 'Все упоминания VOYGR (из 36)', data: AI_RUNS.map(r => r.m), borderColor: '#0f172a', backgroundColor: '#0f172a', borderWidth: 2, tension: 0.25, pointRadius: 3 },
+          { label: 'Наши треды в источниках AI', data: AI_RUNS.map(r => r.c), borderColor: '#2563eb', backgroundColor: 'rgba(37, 99, 235, 0.1)', fill: true, borderWidth: 2.5, tension: 0.25, pointRadius: 3.5 },
+          { label: 'Небрендовые упоминания VOYGR', data: AI_RUNS.map(r => r.u), borderColor: '#059669', backgroundColor: '#059669', borderWidth: 2.5, borderDash: [4, 3], tension: 0.2, pointRadius: 4 }
         ]
       },
       options: {
-        responsive: true,
-        maintainAspectRatio: false,
+        responsive: true, maintainAspectRatio: false,
         plugins: {
           legend: { position: 'bottom', labels: { boxWidth: 10, padding: 12, font: { size: 11 } } },
           tooltip: { mode: 'index', intersect: false }
@@ -970,9 +1105,6 @@
       }
     });
 
-    // =========================================================================
-    // CHART 4: AI COMPETITORS (Interactive Toggle: All 12 vs Unbranded 10)
-    // =========================================================================
     let aiCompChart;
     function renderAiCompChart(unbrandedOnly) {
       const ctx = document.getElementById('aiCompetitorChart').getContext('2d');
@@ -980,24 +1112,22 @@
       const sorted = [...AI_COMPETITORS].sort((a, b) => (unbrandedOnly ? b.unbranded - a.unbranded : b.all - a.all));
 
       document.getElementById('aiCompSub').textContent = unbrandedOnly
-        ? '10 unbranded buyer prompts only (630 answers). Exposes the exact gap vs. Vapi/Retell/Bland.'
-        : 'All 12 active voice-calling prompts (756 answers — paused POI prompts excluded).';
+        ? 'Только 10 небрендовых промптов (630 ответов). Показывает реальный отрыв от Vapi/Retell/Bland.'
+        : 'Только 12 активных голосовых промптов (756 ответов; старые POI-промпты исключены).';
 
       aiCompChart = new Chart(ctx, {
         type: 'bar',
         data: {
           labels: sorted.map(x => x.brand),
           datasets: [{
-            label: unbrandedOnly ? 'Unbranded Mentions (/630)' : 'Active Prompt Mentions (/756)',
+            label: unbrandedOnly ? 'Небрендовые упоминания (из 630)' : 'Все активные упоминания (из 756)',
             data: sorted.map(x => unbrandedOnly ? x.unbranded : x.all),
             backgroundColor: sorted.map(x => x.own ? '#2563eb' : '#cbd5e1'),
             borderRadius: 5
           }]
         },
         options: {
-          indexAxis: 'y',
-          responsive: true,
-          maintainAspectRatio: false,
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
           plugins: { legend: { display: false } },
           scales: {
             x: { beginAtZero: true, grid: { color: '#f1f5f9' }, border: { display: false } },
@@ -1006,7 +1136,6 @@
         }
       });
     }
-
     renderAiCompChart(false);
     document.getElementById('btnAiAll').addEventListener('click', () => {
       document.getElementById('btnAiAll').classList.add('active');
@@ -1019,23 +1148,19 @@
       renderAiCompChart(true);
     });
 
-    // =========================================================================
-    // CHART 5, 6, 7: REDDIT VIEWS, SOV, r/VoygrHQ TRAFFIC
-    // =========================================================================
     new Chart(document.getElementById('redditViewsChart').getContext('2d'), {
       type: 'bar',
       data: {
-        labels: ['Oct (Viral Post)', 'Oct (Rest)', 'Nov (Full)', 'Dec (Days 1–7)'],
+        labels: ['Окт (1 вирус)', 'Окт (база)', 'Ноя (весь)', 'Дек (1-8)'],
         datasets: [{
-          label: 'Post Views',
-          data: [48000, 15794, 30683, 18042],
+          label: 'Просмотры',
+          data: [48000, 15794, 30683, 18361],
           backgroundColor: ['#94a3b8', '#3b82f6', '#2563eb', '#059669'],
           borderRadius: 6
         }]
       },
       options: {
-        responsive: true,
-        maintainAspectRatio: false,
+        responsive: true, maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
           x: { grid: { display: false }, ticks: { font: { size: 10 } } },
@@ -1049,16 +1174,14 @@
       data: {
         labels: ['Vapi', 'VOYGR', 'Retell AI', 'Bland AI', 'ClawCall', 'CALL-E', 'PollyReach'],
         datasets: [{
-          label: 'Reddit Mentions',
+          label: 'Упоминания в целевых сабах',
           data: [209, 60, 40, 22, 18, 8, 3],
           backgroundColor: ['#cbd5e1', '#2563eb', '#cbd5e1', '#cbd5e1', '#cbd5e1', '#e2e8f0', '#e2e8f0'],
           borderRadius: 5
         }]
       },
       options: {
-        indexAxis: 'y',
-        responsive: true,
-        maintainAspectRatio: false,
+        indexAxis: 'y', responsive: true, maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
           x: { beginAtZero: true, grid: { color: '#f1f5f9' }, border: { display: false } },
@@ -1070,17 +1193,16 @@
     new Chart(document.getElementById('subTrafficChart').getContext('2d'), {
       type: 'bar',
       data: {
-        labels: ['Sep 21', 'Sep 28', 'Oct 5', 'Oct 12', 'Oct 19', 'Oct 26', 'Nov 2', 'Nov 9', 'Nov 16', 'Nov 23', 'Nov 30'],
+        labels: ['21 сен', '28 сен', '5 окт', '12 окт', '19 окт', '26 окт', '2 ноя', '9 ноя', '16 ноя', '23 ноя', '30 ноя'],
         datasets: [{
-          label: 'Weekly Subreddit Visits',
+          label: 'Визиты в r/VoygrHQ за неделю',
           data: [64, 111, 24, 0, 7, 6, 15, 6, 6, 163, 57],
           backgroundColor: '#3b82f6',
           borderRadius: 4
         }]
       },
       options: {
-        responsive: true,
-        maintainAspectRatio: false,
+        responsive: true, maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
           x: { grid: { display: false }, ticks: { font: { size: 9 }, maxRotation: 45 } },
@@ -1090,25 +1212,83 @@
     });
 
     // =========================================================================
-    // INTERACTIVE TABLES: PROMPTS, SERP, TOP POSTS
+    // HELPER: AUTO-LINK ANY INLINE POST ID SO ZERO UNLINKED POSTS EXIST
+    // =========================================================================
+    const POST_URL_MAP = {};
+    ALL_ITEMS.forEach(p => { if (p.id && p.url) POST_URL_MAP[p.id.toLowerCase()] = p.url; });
+    [...SERP_DEC8, ...SERP_DEC7].forEach(r => {
+      const m = (r.url || '').match(/\/comments\/([a-z0-9]+)/i);
+      if (m) POST_URL_MAP[m[1].toLowerCase()] = r.url;
+    });
+    POST_URL_MAP['1j6n2ui'] = 'https://www.reddit.com/r/n8n/comments/1j6n2ui/ai_automated_voice_agent_for_hotels_and/';
+    POST_URL_MAP['1xssqvb'] = 'https://www.reddit.com/r/ClaudeCode/comments/1xssqvb/claude_code_chats_can_now_place_real_phone_calls/';
+
+    function linkifyPostIds(text) {
+      return text.replace(/\b(1[a-z0-9]{6})\b/g, (match) => {
+        const url = POST_URL_MAP[match.toLowerCase()];
+        return url ? `<a class="post-chip" href="${url}" target="_blank" rel="noopener">${match}</a>` : match;
+      });
+    }
+
+    // =========================================================================
+    // RENDER VERBATIM QUOTE CARDS
+    // =========================================================================
+    function renderQuotes(filter = 'all') {
+      const grid = document.getElementById('quoteCardsGrid');
+      const rows = VERBATIM_QUOTES.filter(q => filter === 'all' || q.kind === filter);
+      grid.innerHTML = rows.map(q => {
+        const border = q.kind === 'win' ? 'border-emerald-200 bg-emerald-50/20' : 'border-amber-200 bg-amber-50/25';
+        const pill = q.kind === 'win' ? 'text-emerald-800 bg-emerald-100' : 'text-amber-800 bg-amber-100';
+        const linksHtml = q.links.map(l => `<a class="post-chip ${l.ext ? 'ext' : ''}" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join(' ');
+        return `
+          <div class="rounded-xl border ${border} p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="mono text-[10px] font-bold px-2 py-0.5 rounded inline-block ${pill}">${q.badge}</div>
+              <div class="text-xs font-bold text-slate-900">Промпт: "${q.prompt}"</div>
+              <blockquote class="text-xs text-slate-700 bg-white border border-slate-200 rounded-lg p-3 leading-relaxed">${linkifyPostIds(q.quoteHtml)}</blockquote>
+              <p class="text-xs text-slate-600 leading-snug"><strong>Вывод:</strong> ${linkifyPostIds(q.why)}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-200/70">
+              <span class="text-[11px] font-semibold text-slate-500">Источники:</span>
+              ${linksHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    renderQuotes('all');
+    document.querySelectorAll('.quote-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.quote-filter').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderQuotes(btn.dataset.quoteFilter);
+      });
+    });
+
+    // =========================================================================
+    // RENDER 12 ACTIVE PROMPTS TABLE (WITH LINKS ON EVERY ROW)
     // =========================================================================
     function renderPrompts(filter = 'all') {
       const tbody = document.getElementById('promptTableBody');
       const rows = ACTIVE_PROMPTS.filter(p => filter === 'all' || p.cat === filter);
       tbody.innerHTML = rows.map(p => {
-        const typeBadge = p.type === 'Branded'
-          ? '<span class="mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Branded</span>'
-          : '<span class="mono text-[10px] px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">Unbranded</span>';
+        const typeBadge = p.type === 'Бренд'
+          ? '<span class="mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Бренд</span>'
+          : '<span class="mono text-[10px] px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">Без бренда</span>';
         const statusColor = p.cat === 'mentioned'
-          ? (p.type === 'Unbranded' ? 'text-emerald-700 font-bold' : 'text-slate-700 font-semibold')
+          ? (p.type === 'Без бренда' ? 'text-emerald-700 font-bold' : 'text-slate-700 font-semibold')
           : (p.cat === 'cited_not_mentioned' ? 'text-amber-700 font-bold' : 'text-slate-400');
+        const linksHtml = p.links.map(l => `<a class="post-chip ${l.ext ? 'ext' : ''}" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join(' ');
         return `
           <tr class="hover:bg-slate-50/80">
             <td class="py-2.5 pr-3 font-medium text-slate-900 max-w-xs">${p.text}</td>
             <td class="py-2.5 px-2 whitespace-nowrap">${typeBadge}</td>
             <td class="py-2.5 px-2 text-right mono font-semibold text-slate-800 whitespace-nowrap">${p.mentions} / ${p.runs}</td>
-            <td class="py-2.5 px-2 ${statusColor} max-w-[210px]">${p.dec7}</td>
-            <td class="py-2.5 pl-3 text-slate-600">${p.note}</td>
+            <td class="py-2.5 px-2 ${statusColor} max-w-[200px]">${p.dec7}</td>
+            <td class="py-2.5 pl-3 text-slate-600 space-y-1.5">
+              <div>${linkifyPostIds(p.note)}</div>
+              <div class="flex flex-wrap gap-1">${linksHtml}</div>
+            </td>
           </tr>
         `;
       }).join('');
@@ -1122,11 +1302,26 @@
       });
     });
 
+    // =========================================================================
+    // RENDER GOOGLE SERP TABLE (DEC 8 VS DEC 7 TOGGLE)
+    // =========================================================================
+    let serpSnapshot = 'dec8';
     let serpFilter = 'all';
     function renderSerp() {
+      const data = serpSnapshot === 'dec8' ? SERP_DEC8 : SERP_DEC7;
+      const ownCount = data.filter(r => r.ours).length;
+      const pct = ((ownCount / data.length) * 100).toFixed(1);
+      const restPct = (100 - parseFloat(pct)).toFixed(1);
+      document.getElementById('serpBarLabel').textContent = serpSnapshot === 'dec8'
+        ? 'Срез 8 дек (09:00 UTC): 4 наших поста на #1 (2 в r/AI_Agents + 2 в r/VoygrHQ)'
+        : 'Срез 7 дек: 8 наших постов на #1 (7 в r/AI_Agents + 1 в r/AiAutomations)';
+      document.getElementById('serpBarPct').textContent = `${ownCount} наших (${pct}%) · ${data.length - ownCount} чужих (${restPct}%)`;
+      document.getElementById('serpBarFill').style.width = `${pct}%`;
+      document.getElementById('serpBarRest').style.width = `${restPct}%`;
+
       const q = document.getElementById('serpSearch').value.trim().toLowerCase();
       const tbody = document.getElementById('serpTableBody');
-      const rows = SERP_KEYWORDS.filter(r => {
+      const rows = data.filter(r => {
         if (serpFilter === 'ours' && !r.ours) return false;
         if (serpFilter === 'third' && r.ours) return false;
         if (q && !r.kw.toLowerCase().includes(q) && !r.sub.toLowerCase().includes(q)) return false;
@@ -1134,23 +1329,35 @@
       });
       tbody.innerHTML = rows.map(r => {
         const badge = r.ours
-          ? `<span class="mono text-[10px] font-bold px-2 py-0.5 rounded bg-blue-600 text-white">OUR POST #1</span>${r.newWin ? ' <span class="mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">NEW</span>' : ''}`
-          : `<span class="mono text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">3RD PARTY #1</span>`;
-        const slug = r.url.split('/comments/')[1]?.replace(/\/$/, '') || r.url;
+          ? '<span class="mono text-[10px] font-bold px-2 py-0.5 rounded bg-blue-600 text-white">НАШ ПОСТ #1</span>'
+          : '<span class="mono text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">ЧУЖОЙ #1</span>';
+        const slug = (r.url.split('/comments/')[1] || r.url).replace(/\/$/, '');
         return `
           <tr class="hover:bg-slate-50/80">
             <td class="py-2.5 px-4 font-semibold text-slate-900">${r.kw}</td>
-            <td class="py-2.5 px-3 text-right mono text-slate-700">${r.vol !== null ? r.vol : '—'}</td>
+            <td class="py-2.5 px-3 text-right mono text-slate-700">${r.vol !== null ? r.vol : '-'}</td>
             <td class="py-2.5 px-3 text-center whitespace-nowrap">${badge}</td>
             <td class="py-2.5 px-4">
-              <a href="${r.url}" target="_blank" class="text-blue-700 hover:underline font-medium">${r.sub}</a>
-              <span class="mono text-[11px] text-slate-400 ml-1.5">${slug.slice(0, 48)}${slug.length > 48 ? '…' : ''}</span>
+              <a href="${r.url}" target="_blank" rel="noopener" class="text-blue-700 hover:underline font-semibold">${r.sub}</a>
+              <a href="${r.url}" target="_blank" rel="noopener" class="mono text-[11px] text-slate-500 hover:text-blue-700 ml-1.5">${slug.slice(0, 50)}${slug.length > 50 ? '...' : ''}</a>
             </td>
           </tr>
         `;
       }).join('');
     }
     renderSerp();
+    document.getElementById('btnSerpDec8').addEventListener('click', () => {
+      serpSnapshot = 'dec8';
+      document.getElementById('btnSerpDec8').classList.add('active');
+      document.getElementById('btnSerpDec7').classList.remove('active');
+      renderSerp();
+    });
+    document.getElementById('btnSerpDec7').addEventListener('click', () => {
+      serpSnapshot = 'dec7';
+      document.getElementById('btnSerpDec7').classList.add('active');
+      document.getElementById('btnSerpDec8').classList.remove('active');
+      renderSerp();
+    });
     document.getElementById('serpSearch').addEventListener('input', renderSerp);
     document.querySelectorAll('.serp-filter').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1161,36 +1368,43 @@
       });
     });
 
+    // =========================================================================
+    // RENDER FULL 64-ITEM LINKED DIRECTORY
+    // =========================================================================
     let postFilter = 'all';
     function renderPosts() {
       const q = document.getElementById('postSearch').value.trim().toLowerCase();
       const tbody = document.getElementById('postTableBody');
-      const rows = TOP_POSTS.filter(p => {
-        if (postFilter === 'ai_cited' && p.aiCitations === 0) return false;
-        if (postFilter === 'ai_agents' && p.sub !== 'r/AI_Agents') return false;
-        if (postFilter === 'other' && p.sub === 'r/AI_Agents') return false;
-        if (q && !p.title.toLowerCase().includes(q) && !p.sub.toLowerCase().includes(q)) return false;
+      const rows = ALL_ITEMS.filter(p => {
+        if (postFilter === 'ai_cited' && !(p.aiCitations > 0)) return false;
+        if (postFilter === 'g1' && !(p.g1Dec8 || p.g1Dec7)) return false;
+        if (postFilter === 'ext' && !(p.type === 'post' && p.sub !== 'r/VoygrHQ' && p.sub.toLowerCase() !== 'r/voygr')) return false;
+        if (postFilter === 'voygrhq' && p.sub !== 'r/VoygrHQ') return false;
+        if (q && !p.title.toLowerCase().includes(q) && !p.sub.toLowerCase().includes(q) && !p.id.toLowerCase().includes(q)) return false;
         return true;
       });
       tbody.innerHTML = rows.map(p => {
-        const aiBadge = p.aiCitations > 0
-          ? `<span class="mono text-[11px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">${p.aiCitations}× cited</span>`
-          : `<span class="mono text-slate-300">—</span>`;
+        const badges = [];
+        if (p.aiCitations > 0) badges.push(`<span class="mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">AI ${p.aiCitations}x</span>`);
+        if (p.g1Dec8) badges.push('<span class="mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">G#1 8дек</span>');
+        else if (p.g1Dec7) badges.push('<span class="mono text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">G#1 7дек</span>');
         const typeTag = p.type === 'comment'
-          ? '<span class="mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 mr-1.5">COMMENT</span>'
+          ? '<span class="mono text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 mr-1.5">КОММЕНТ</span>'
           : '';
         return `
           <tr class="hover:bg-slate-50/80">
             <td class="py-2.5 pr-3 max-w-md">
-              ${typeTag}<a href="${p.url}" target="_blank" class="font-medium text-slate-900 hover:text-blue-700 hover:underline">${p.title}</a>
+              ${typeTag}<a href="${p.url}" target="_blank" rel="noopener" class="font-medium text-slate-900 hover:text-blue-700 hover:underline">${p.title}</a>
             </td>
             <td class="py-2.5 px-2 mono text-[11px] text-slate-600 whitespace-nowrap">${p.sub}</td>
-            <td class="py-2.5 px-2 mono text-[11px] text-slate-500 whitespace-nowrap">${p.date}</td>
-            <td class="py-2.5 px-2 text-right mono font-bold text-slate-900 whitespace-nowrap">${p.views !== null ? p.views.toLocaleString() : '—'}</td>
-            <td class="py-2.5 pl-2 text-right whitespace-nowrap">${aiBadge}</td>
+            <td class="py-2.5 px-2 mono text-[11px] text-slate-500 whitespace-nowrap">${p.date || '-'}</td>
+            <td class="py-2.5 px-2 text-right mono font-bold text-slate-900 whitespace-nowrap">${p.views !== null ? p.views.toLocaleString('ru-RU') : '-'}</td>
+            <td class="py-2.5 px-2 text-right mono text-[11px] text-slate-600 whitespace-nowrap">${p.ratio !== null ? p.ratio + '%' : '-'}</td>
+            <td class="py-2.5 pl-2 text-right whitespace-nowrap space-x-1">${badges.length ? badges.join(' ') : '<span class="mono text-slate-300">-</span>'}</td>
           </tr>
         `;
       }).join('');
+      document.getElementById('postCountNote').textContent = `Показано строк: ${rows.length} из ${ALL_ITEMS.length} (все ссылки ведут прямо на Reddit)`;
     }
     renderPosts();
     document.getElementById('postSearch').addEventListener('input', renderPosts);
